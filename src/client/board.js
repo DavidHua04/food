@@ -1,6 +1,8 @@
 import * as ml from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-import { $, base, cities, esc, still, sorted, art, sheet, hashParts, say, t } from './shared.js';
+import { $, base, cities, homes, esc, still, sorted, art, sheet, hashParts, say, t } from './shared.js';
+import { cup, dates, drawn, routes, stain, stamps } from './travel.js';
+import { label } from './labels.js';
 import { mapStyle } from './mapstyle.js';
 
 ml.setWorkerUrl(workerUrl);
@@ -8,6 +10,8 @@ let map, pins = [], markers = [], city = null, active = null, settled = false, e
 const names = Object.keys(cities);
 const inCity = n => sorted.filter(c => c.city === n);
 const middle = n => { const [a, b] = cities[n].range; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+// 世界地图上的点：住过的地方，加上没住过但写过店的城市
+const spots = [...homes, ...names.filter(n => !homes.some(h => h.city === n)).map(n => ({ id: n, label: cities[n].name, at: middle(n), city: n, card: 'down' }))];
 // 世界地图以太平洋为中心，美洲的经度加 360
 const pacific = ([x, y]) => [x < -25 ? x + 360 : x, y];
 const phone = () => innerWidth <= 640;
@@ -104,24 +108,53 @@ function fly(cam, done, instant) {
 function worldCam() {
   const { clientWidth: w, clientHeight: h } = map.getContainer();
   const x = Math.min(200, Math.max(60, w * .17)), y = Math.min(200, h * .2);
-  return map.cameraForBounds(bounds(names.map(n => pacific(middle(n)))), { padding: { left: x, right: x, top: y, bottom: y }, maxZoom: 3 });
+  return map.cameraForBounds(bounds(spots.map(s => pacific(s.at))), { padding: { left: x, right: x, top: y, bottom: Math.max(y, h < 700 ? h * .3 : 0) }, maxZoom: 3 });
 }
 
-function showWorld(instant) {
+function showWorld(instant, resized) {
   city = null; settled = false;
-  clear(); free(); put('mask', []);
-  const pts = names.map(n => pacific(middle(n)));
-  put('thread', line(pts));
+  clear(); free(); put('mask', []); put('thread', []); put('route', []);
   const cam = worldCam();
-  fly({ center: cam.center, zoom: cam.zoom }, () => names.forEach(n => {
-    const count = say(t.cases, inCity(n).length);
-    pin(`<span><b>${esc(cities[n].name)}</b>${count}</span>`, cities[n].name + t.sep + count, pacific(middle(n)), 'citypin', () => go(n));
-  }), instant);
+  fly({ center: cam.center, zoom: cam.zoom }, () => {
+    homes.forEach(h => trace(stain(h), h, 'stain'));
+    spots.forEach(card);
+    homes.filter(h => !h.to).forEach(h => trace(cup, h, 'cup'));
+    travel(still || resized);
+  }, instant);
+}
+function trace(svg, h, cls) {
+  const el = document.createElement('div');
+  el.className = cls; el.innerHTML = svg;
+  markers.push(new ml.Marker({ element: el }).setLngLat(pacific(h.at)).addTo(map));
+}
+function card(s) {
+  const count = s.city && say(t.cases, inCity(s.city).length), up = s.card === 'up', el = document.createElement(s.city ? 'button' : 'div');
+  const look = label(s.id);
+  el.className = `citypin${s.city ? '' : ' quiet'}${s.to ? ' old' : ''}`;
+  el.style.setProperty('--edge', look.color);
+  el.innerHTML = `<span class="sticker">${look.svg}<span class="about"><b>${esc(s.label)}</b><span class="cases">${count || t.noCases}</span>${s.from || s.to ? stamps(s) : ''}</span></span>`;
+  if (s.city) { el.type = 'button'; el.onclick = () => go(s.city); el.setAttribute('aria-label', [s.label, (s.from || s.to) && dates(s), count].filter(Boolean).join(t.sep)); }
+  const gap = !homes.includes(s) ? 0 : phone() ? 24 : 40;
+  const m = new ml.Marker({ element: el, anchor: up ? 'bottom' : 'top', offset: [0, up ? -gap : gap] }).setLngLat(pacific(s.at)).addTo(map);
+  // 靠近屏幕边缘的卡片往里挪
+  const x = map.project(pacific(s.at)).x, w = map.getContainer().clientWidth, half = el.offsetWidth / 2 + 10;
+  m.setOffset([Math.max(half, Math.min(w - half, x)) - x, up ? -gap : gap]);
+  markers.push(m);
+}
+function travel(now) {
+  const list = routes(homes, pacific), me = trip, start = performance.now();
+  const step = time => {
+    if (me !== trip) return;
+    const q = now ? 1 : Math.min(1, Math.max(0, time - start) / (900 * list.length));
+    put('route', drawn(list, q));
+    if (q < 1) requestAnimationFrame(step);
+  };
+  step(start);
 }
 
 function showCity(n, instant) {
   city = n; settled = false;
-  clear(); free(); put('thread', []); put('mask', []);
+  clear(); free(); put('thread', []); put('route', []); put('mask', []);
   const here = inCity(n), c = here.find(x => x.id === active);
   const cam = map.cameraForBounds(here.length ? bounds(here.map(x => x.at)) : cities[n].range, { padding: phone() ? 80 : 160, maxZoom: 14 });
   fly(c ? { center: c.at, zoom: 14.5 } : { center: cam.center, zoom: cam.zoom }, () => {
@@ -155,7 +188,7 @@ function route(first) {
   const c = next && sorted.find(x => x.id === id && x.city === next);
   active = c ? c.id : null;
   $('#back').hidden = $('#where').hidden = !next;
-  $('#where').textContent = next ? cities[next].name : '';
+  $('#where').textContent = next ? say(t.precinct, cities[next].name) : '';
   showPanel(c);
   if (!map) return;
   if (first || next !== city) return next ? showCity(next, first) : showWorld(first);
@@ -178,6 +211,8 @@ try {
   map.addSource('mask', { type: 'geojson', data: empty, tolerance: 0 });
   map.addSource('thread', { type: 'geojson', data: empty });
   map.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': '#5e6662', 'fill-opacity': .72, 'fill-antialias': false } });
+  map.addSource('route', { type: 'geojson', data: empty });
+  map.addLayer({ id: 'route', type: 'line', source: 'route', paint: { 'line-color': ['get', 'color'], 'line-width': 2.6, 'line-dasharray': [3.2, 1.8] } });
   map.addLayer({ id: 'thread', type: 'line', source: 'thread', paint: { 'line-color': '#b4232a', 'line-width': 2.5 } });
   map.on('zoomend', () => { if (city && settled && map.getZoom() < exitZoom) go(''); });
   // 只认宽度变化：手机地址栏收起只改高度，不该打断正在看的位置
@@ -185,7 +220,7 @@ try {
   map.on('resize', () => {
     const now = map.getContainer().clientWidth, changed = now !== width;
     width = now;
-    if (city) { if (settled) limit(); } else if (changed) showWorld(true);
+    if (city) { if (settled) limit(); } else if (changed) showWorld(true, true);
   });
   map.on('zoom', () => { if (city && settled) drawPins(); });
   route(true);

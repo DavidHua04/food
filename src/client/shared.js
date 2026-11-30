@@ -1,4 +1,4 @@
-export const { lang, t, base, cities, cases } = JSON.parse(document.getElementById('data').textContent);
+export const { lang, t, base, cities, homes, cases } = JSON.parse(document.getElementById('data').textContent);
 import { toHtml } from '../lib/marks.mjs';
 import { drawings } from './drawings.js';
 

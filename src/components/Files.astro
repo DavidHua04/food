@@ -6,9 +6,9 @@ const t = text[lang];
 ---
 <Page lang={lang} title={`${t.files} - ${t.site}`} path="files/">
 <div class="room">
-<header class="top"><h1><a href={root(lang) + 'files/'}>{t.files}</a></h1><a class="chip" href={root(lang)}>{t.board}</a></header>
+<header class="top"><h1 class="plate"><a href={root(lang) + 'files/'}>{t.files}</a></h1><a class="to-board" href={root(lang)}><svg viewBox="0 0 78 48" aria-hidden="true"><path d="M0 0h78v48H0z" fill="#c79a63"/><path d="M14 38 30 12 52 34 65 13" fill="none" stroke="#b4232a" stroke-width="2"/><g fill="#b4232a"><circle cx="14" cy="38" r="4"/><circle cx="30" cy="12" r="4"/><circle cx="52" cy="34" r="4"/><circle cx="65" cy="13" r="4"/></g></svg>{t.board}</a></header>
 <form class="tools" id="tools">
-<label>{t.find}<input id="q" type="search" placeholder={t.findHint}></label>
+<label class="finder">{t.find}<input id="q" type="search" placeholder={t.findHint}></label>
 <label>{t.city}<select id="city"><option value="">{t.all}</option></select></label>
 </form>
 <main class="split"><ol class="drawer" id="drawer"></ol><section class="reader" id="reader" aria-label={t.panel}></section></main>

@@ -32,7 +32,7 @@ photos:
       note: { zh: 说明, en: Caption }
 ```
 
-照片先用 `npm run photo -- <id> <原图>` 处理（缩小、去掉 EXIF 和 GPS）。印象图见 `DRAWING.md`。新城市先加到 `src/cities.ts`。`sample: true` 是虚构样例的标记。
+照片先用 `npm run photo -- <id> <原图>` 处理（缩小、去掉 EXIF 和 GPS）。印象图见 `DRAWING.md`。新城市先加到 `src/cities.ts`。搬家时改 `src/homes.ts`：给上一处写上 `to`，再加一行；新城市的行李贴纸画在 `src/client/labels.js`。以后可能做的功能记在 `IDEAS.md`。`sample: true` 是虚构样例的标记。
 
 英文更新好以后运行 `npm run stamp -- <id>`。以后中文改了而英文没跟上，构建会报错。
 

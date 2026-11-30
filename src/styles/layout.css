@@ -123,3 +123,82 @@ html:lang(en) .tab { font-size: 18px; max-width: 86%; white-space: nowrap; overf
 /* 红铅笔划线 */
 .say mark { color: inherit; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='9' fill='none' stroke='%23c23a2b' stroke-linecap='round'%3E%3Cpath d='M-2 5C24 3 45 6 70 5S118 3.4 142 4.6 196 6.4 220 5 250 4.2 262 5' stroke-width='2.3' opacity='.75'/%3E%3Cpath d='M-2 5.7C30 4.2 52 6.6 84 5.6S150 5 176 5.8 238 4.6 262 5.7' stroke-width='1' opacity='.6' stroke-dasharray='19 2 33 3'/%3E%3C/svg%3E") repeat-x 0 100%; padding-bottom: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 @media (forced-colors: active) { .say mark { background: none; text-decoration: underline 2px; } }
+/* 世界地图：咖啡渍、邮戳、杯子 */
+.stain, .cup { pointer-events: none; }
+.stain svg { display: block; width: 140px; mix-blend-mode: multiply; }
+.cup svg { display: block; width: 46px; transform: translate(46px, -34px); overflow: visible; filter: drop-shadow(1px 2px 2px #0005); }
+.steam path { animation: steam 3.2s ease-in-out infinite; } .steam path:nth-child(2) { animation-delay: -1.1s; } .steam path:nth-child(3) { animation-delay: -2.1s; }
+@keyframes steam { 0%, 100% { opacity: .25; transform: translateY(3px); } 50% { opacity: .95; transform: translateY(-3px); } }
+.citypin.quiet { cursor: default; } .citypin.quiet > span { background: #e4e0cd; } .citypin.quiet:hover > span { transform: rotate(-2deg); }
+.citypin .cases { display: block; }
+.citypin > span { text-align: center; }
+.stamps { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 5px 0 3px; }
+.stamp { font: 700 14px/1.15 "Courier Prime", "Courier New", monospace; border: 2px solid; padding: 3px 6px 2px; transform: rotate(-3deg); opacity: .9; }
+.stamp small { display: block; font-size: 11px; } .stamp.out { border-radius: 9px; transform: rotate(4deg); }
+.stamps em { font: 16px/1.2 var(--kai); color: var(--carbon); max-width: 5.2em; white-space: normal; }
+html:lang(en) .stamps em { font-size: 13px; max-width: 9ch; }
+@media (max-width: 640px) {
+  .stain svg { width: 92px; } .cup svg { width: 34px; transform: translate(0, -52px); }
+  .stamp { font-size: 12px; padding: 2px 4px 1px; border-width: 1.5px; } .stamp small { font-size: 10px; } .stamps { gap: 5px; } .stamps em { font-size: 14px; }
+}
+@media (max-width: 340px) { .stamps { flex-direction: column; } html:lang(en) .stamps em { max-width: none; } }
+/* 行李贴纸 */
+.citypin::before { display: none; }
+.citypin > .sticker { padding: 0; background: none; box-shadow: none; filter: drop-shadow(1px 3px 3px #0006); transition: transform .2s; }
+.sticker svg { display: block; width: 0; min-width: 100%; height: 76px; margin-bottom: -1px; }
+.about { position: relative; display: block; padding: 3px 14px 9px; background: var(--paper); border: solid var(--edge); border-width: 0 2px 2px; border-radius: 0 0 9px 9px; min-width: 132px; }
+.citypin.quiet > .sticker, .citypin.quiet:hover > .sticker { background: none; transform: rotate(-2deg); }
+/* 住过的地方：褪色、卷角 */
+.old > .sticker { filter: sepia(.38) saturate(.72) contrast(.94) drop-shadow(1px 2px 2px #0005); }
+.old .about { background: linear-gradient(315deg, transparent 15px, #b99f70 15.5px, #e9dcb9 23px, #e4dcc3 24px); border-bottom-right-radius: 24px; }
+.citypin > .sticker .cases { font-size: 15px; } .quiet .cases { color: #5a5646; }
+/* 标题：撕边牛皮纸和火漆 */
+.board h1, .room h1 { border: 0; box-shadow: none; background: none; }
+.board h1 a { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 24px; min-height: 64px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 64' preserveAspectRatio='none'%3E%3Cpath d='M2 7 14 3l18 3 24-4 30 4 34-3 28 3 40-4 34 4 30-2 24 3 20-2v50l-16 3-26-3-30 4-32-3-40 3-28-3-34 4-30-4-26 3-22-3-10 2-1-14 2-13-2-12z' fill='%23d8b26a' stroke='%2393703a' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100%; filter: drop-shadow(1px 3px 3px #0005); }
+.seal { flex: none; width: 46px; height: 46px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M22 2c6-2 9 3 14 4s9 5 8 11 4 9 1 14-7 4-9 9-8 5-13 4-9 1-13-4-2-8-6-12-1-10 2-14 3-8 8-9 4-2 8-3z' fill='%23b4232a'/%3E%3Ccircle cx='24' cy='24' r='14.5' fill='none' stroke='%237d151b' stroke-width='2.2'/%3E%3Cpath d='M9 17c2-5 6-8 10-9' fill='none' stroke='%23d8605f' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"); color: #f5dcd6; font: 700 18px/46px var(--song); letter-spacing: 0; text-align: center; transform: rotate(-9deg); }
+/* 档案柜：铁皮抽屉。页面标题是抽屉上的标签框 */
+.to-files { margin-left: auto; position: relative; display: block; padding: 7px 18px 26px; background: var(--cabinet); border: 2px solid var(--cabinet-deep); box-shadow: inset 0 0 0 4px var(--cabinet), inset 0 0 0 5px #6b8d80, 0 3px 5px #0006; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.to-files span, .room h1.plate a { display: block; background: var(--paper); border: 3px solid #b6a674; box-shadow: inset 0 1px 2px #0004; }
+.to-files span { padding: 1px 12px; font: 700 18px/1.5 var(--song); }
+.to-files::after { content: ""; position: absolute; left: calc(50% - 22px); bottom: 7px; width: 44px; height: 13px; border-radius: 2px 2px 22px 22px; background: #b6a674; border: 1px solid #756840; }
+.to-files:hover { transform: translateY(4px) scale(1.03); box-shadow: inset 0 0 0 4px var(--cabinet), inset 0 0 0 5px #6b8d80, 0 9px 12px #0007; }
+.room h1.plate { position: relative; padding: 8px 10px 34px; background: #46675b; border: 2px solid var(--cabinet-deep); box-shadow: inset 0 0 0 2px #6b8d80; }
+.room h1.plate::after { content: ""; position: absolute; left: calc(50% - 34px); bottom: 8px; width: 68px; height: 17px; border-radius: 2px 2px 34px 34px; background: #b6a674; border: 1px solid #756840; }
+/* 线索板：拍立得 */
+.to-board { display: block; padding: 7px 7px 3px; background: #fff; color: var(--ink); text-align: center; text-decoration: none; font: 18px/1.5 var(--kai); transform: rotate(4deg); box-shadow: 1px 3px 6px #0007; transition: transform .2s; }
+.to-board svg { display: block; width: 100%; min-width: 92px; height: 54px; } .to-board:hover { transform: none; }
+/* 票签和便签 */
+.bar .ticket { padding-left: 38px; background: radial-gradient(circle at 22px 50%, #0000 6px, #a88d55 6.5px 8px, #f1e4c4 8.5px); clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 72%, 0 28%); transition: transform .2s; }
+.bar .ticket:hover { transform: translateX(-5px); }
+.bar .ticket:focus-visible { outline-offset: -4px; }
+.bar .note { position: relative; background: #f3e28f; transform: rotate(-1.5deg); font-family: var(--kai); }
+.bar .note::before { content: ""; position: absolute; left: calc(50% - 24px); top: -9px; width: 48px; height: 17px; background: #f2ecd6cc; transform: rotate(-2deg); }
+/* 查找框：索引卡 */
+.finder { position: relative; }
+.tools .finder input { padding-left: 44px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='46'%3E%3Cpath d='M0 38h8' stroke='%23b7c9cf'/%3E%3Cpath d='M0 8h8' stroke='%23d58f8f'/%3E%3C/svg%3E") var(--paper); }
+.finder::after { content: ""; position: absolute; left: 12px; bottom: 11px; width: 23px; height: 23px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2326302c' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7' stroke-width='2.5' fill='%23cfdfd9'/%3E%3Cpath d='M15.5 15.5 22 22' stroke-width='4'/%3E%3C/svg%3E"); pointer-events: none; }
+.finder:has(input:not(:placeholder-shown))::after { animation: peer .5s; }
+@keyframes peer { 30% { transform: rotate(-18deg) scale(1.15); } 65% { transform: rotate(12deg); } }
+@media (forced-colors: active) { .finder::after { display: none; } .seal { display: none; } }
+@media (max-width: 640px) {
+  .sticker svg { height: 50px; } .about { padding: 2px 8px 6px; min-width: 104px; } .citypin > .sticker .cases { font-size: 13px; }
+  .citypin > .sticker { padding: 0; }
+  .board h1 a { gap: 8px; min-height: 54px; padding: 8px 10px 8px 16px; } .seal { width: 36px; height: 36px; line-height: 36px; font-size: 15px; }
+  .bar .to-files { order: -1; padding: 5px 11px 22px; } .to-files span { padding: 0 8px; font-size: 16px; }
+  .bar .ticket { padding-left: 38px; }
+  .to-board svg { min-width: 76px; height: 44px; }
+}
+/* 小窗口：按钮挪到右下，不压住左边的贴纸 */
+@media (max-width: 640px), (max-height: 700px) { .board .maplibregl-ctrl-bottom-left { left: auto; right: 10px; } .board .maplibregl-ctrl-bottom-left .maplibregl-ctrl { float: right; margin: 0 0 10px; } }
+@media (max-width: 340px) { .sticker svg { height: 40px; } .about { padding-inline: 5px; min-width: 90px; } .board h1 a { padding-left: 12px; } .citypin > .sticker .stamp small { display: none; } }
+html:lang(en) .to-files span { font-size: 17px; } html:lang(en) .to-board { font-size: 15px; }
+@media (max-width: 640px) { html:lang(en) .to-files span { font-size: 14px; } }
+.room h1.plate a { white-space: nowrap; }
+@media (max-width: 400px) {
+  .bar { gap: 6px; } .board h1 { font-size: 19px; letter-spacing: .06em; } .board h1 a { padding: 6px 8px 6px 12px; gap: 5px; } .seal { width: 30px; height: 30px; line-height: 30px; font-size: 13px; }
+  .bar .to-files { padding: 4px 8px 20px; } .to-files span { padding: 0 5px; font-size: 15px; }
+  .room h1.plate { font-size: 21px; letter-spacing: .04em; }
+  html:lang(en) .board h1 { font-size: 15px; } html:lang(en) .to-files span { font-size: 12px; } html:lang(en) .room h1.plate { font-size: 18px; }
+}
+@media (max-width: 340px) { html:lang(en) .seal { display: none; } html:lang(en) .board h1 { font-size: 14px; } html:lang(en) .room h1.plate { font-size: 16px; } .top { gap: 8px; } .room h1.plate { padding-inline: 4px; } }
+@media (max-width: 340px) { html:lang(en) .board h1 { font-size: 13px; letter-spacing: 0; } html:lang(en) .board h1 a { padding: 6px 8px; } html:lang(en) .to-files span { font-size: 11.5px; padding: 0 2px; } html:lang(en) .bar .to-files { padding-inline: 6px; } }

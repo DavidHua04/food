@@ -7,7 +7,7 @@ const t = text[lang];
 ---
 <Page lang={lang} title={t.site} bodyClass="board">
 <div id="map"></div>
-<header class="bar"><h1><a href="#">{t.site}</a></h1><button class="chip" id="back" type="button" hidden>{t.back}</button><span class="chip" id="where" hidden></span><a class="chip" href={root(lang) + 'files/'}>{t.files}</a></header>
+<header class="bar"><h1><a href="#">{t.site}<span class="seal" aria-hidden="true">{t.seal}</span></a></h1><button class="chip ticket" id="back" type="button" title={t.backHint} hidden>{t.back}</button><span class="chip note" id="where" hidden></span><a class="to-files" href={root(lang) + 'files/'}><span>{t.files}</span></a></header>
 <aside id="panel" aria-label={t.panel} hidden></aside>
 <p id="maperr" hidden>{t.mapError}</p>
 <p class="credit"><a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> {t.mapData} <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
