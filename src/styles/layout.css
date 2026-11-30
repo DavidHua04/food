@@ -94,3 +94,14 @@ span.chip { cursor: default; }
 .sample-note { margin: 0; padding: 0 32px 24px; color: var(--pale); font-size: 16px; text-align: center; }
 .board .sample-note { position: fixed; z-index: 4; left: 50%; bottom: 26px; transform: translateX(-50%); width: max-content; max-width: 60vw; padding: 2px 12px; color: var(--ink); background: #f1f2ecd9; font-size: 14px; }
 .board:has(#panel:not([hidden])) .sample-note { display: none; }
+/* 窄屏：版权一行放下，样例提示让开左侧的缩放按钮 */
+@media (max-width: 640px) {
+  .credit { right: 0; padding: 1px 8px; font-size: clamp(9px, 3.4vw, 12px); white-space: nowrap; }
+  .board .sample-note { left: 62px; right: 10px; bottom: 30px; width: auto; max-width: none; transform: none; line-height: 1.5; }
+}
+@media (max-width: 340px) {
+  .bar h1 { font-size: 20px; letter-spacing: .06em; } .bar h1 a { padding: 9px 8px; }
+  .chip { padding: 9px 10px; font-size: 16px; }
+  .citypin > span { padding: 8px 9px 5px; font-size: 14px; } .citypin b { font-size: 18px; }
+  #panel .sheet { padding: 20px 14px; } #panel .sheet h2 { padding-inline: 0 28px; font-size: 20px; }
+}

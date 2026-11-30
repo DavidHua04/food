@@ -100,12 +100,19 @@ function fly(cam, done, instant) {
   map.flyTo({ ...cam, duration: 2200 });
 }
 
+// 左右留白按窗口宽度走，城市卡片才不会被边缘切掉
+function worldCam() {
+  const { clientWidth: w, clientHeight: h } = map.getContainer();
+  const x = Math.min(200, Math.max(60, w * .17)), y = Math.min(200, h * .2);
+  return map.cameraForBounds(bounds(names.map(n => pacific(middle(n)))), { padding: { left: x, right: x, top: y, bottom: y }, maxZoom: 3 });
+}
+
 function showWorld(instant) {
   city = null; settled = false;
   clear(); free(); put('mask', []);
   const pts = names.map(n => pacific(middle(n)));
   put('thread', line(pts));
-  const cam = map.cameraForBounds(bounds(pts), { padding: phone() ? 60 : 200, maxZoom: 3 });
+  const cam = worldCam();
   fly({ center: cam.center, zoom: cam.zoom }, () => names.forEach(n => {
     const count = `${inCity(n).length} 宗案件`;
     pin(`<span><b>${esc(n)}</b>${count}</span>`, `${n}，${count}`, pacific(middle(n)), 'citypin', () => go(n));
@@ -173,7 +180,13 @@ try {
   map.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': '#5e6662', 'fill-opacity': .72, 'fill-antialias': false } });
   map.addLayer({ id: 'thread', type: 'line', source: 'thread', paint: { 'line-color': '#b4232a', 'line-width': 2.5 } });
   map.on('zoomend', () => { if (city && settled && map.getZoom() < exitZoom) go(''); });
-  map.on('resize', () => { if (city && settled) limit(); });
+  // 只认宽度变化：手机地址栏收起只改高度，不该打断正在看的位置
+  let width = map.getContainer().clientWidth;
+  map.on('resize', () => {
+    const now = map.getContainer().clientWidth, changed = now !== width;
+    width = now;
+    if (city) { if (settled) limit(); } else if (changed) showWorld(true);
+  });
   map.on('zoom', () => { if (city && settled) drawPins(); });
   route(true);
 } catch (e) { console.error(e); $('#maperr').hidden = false; }
