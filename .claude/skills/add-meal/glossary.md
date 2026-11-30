@@ -36,5 +36,14 @@
 | 烤肉酱 | barbecue sauce |
 | 腻 | rich（过腻：too rich） |
 | poutine | poutine（第一次出现时解释；这家写 fries with cheese，没提肉汁就不写 gravy） |
+| 茶点 / 点心 | dim sum |
+| 茶位费 | tea fee（第一次出现时解释） |
+| 小点 / 中点 / 大点 / 特点 / 厨点 | small / medium / large / special / chef's special |
+| 柱候牛筋 | chu hou beef tendon（第一次出现时解释柱候酱） |
+| 蒸笼 | steamer baskets |
+| 粥 | congee（第一次出现时解释：rice porridge） |
+| 皮蛋瘦肉粥 | congee with century egg and lean pork |
+| 柴鱼猪骨粥 | congee with dried fish and pork bone |
+| 烟火气 | lively, everyday charm |
 
 拼写用加拿大英语（flavour, colour, centre）。

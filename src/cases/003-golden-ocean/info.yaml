@@ -1,0 +1,25 @@
+name:
+  zh: 金海阁海鲜酒家
+  en: Golden Ocean Seafood Restaurant
+city: vancouver
+area:
+  zh: Kerrisdale
+  en: Kerrisdale
+at:
+  - -123.1533765
+  - 49.2343419
+place: ChIJtyIsw3tzhlQRQC-xZW1-h3w
+dishes:
+  - zh: 柱候牛筋
+    en: Chu Hou Beef Tendon
+    price: "$17.50"
+  - zh: 鲜虾饺
+    en: Shrimp Dumplings
+    price: "$10.50"
+  - zh: 皮蛋瘦肉粥
+    en: Congee with Century Egg and Lean Pork
+    price: "$10.50"
+  - zh: 柴鱼猪骨粥
+    en: Congee with Dried Fish and Pork Bone
+    price: "$10.50"
+en_source: "8f9c800eff6b"
