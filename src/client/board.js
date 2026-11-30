@@ -1,0 +1,179 @@
+import * as ml from 'maplibre-gl';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+import { $, base, cities, esc, still, sorted, art, sheet, hashParts } from './shared.js';
+import { mapStyle } from './mapstyle.js';
+
+ml.setWorkerUrl(workerUrl);
+let map, pins = [], markers = [], city = null, active = null, settled = false, exitZoom = 0, trip = 0;
+const names = Object.keys(cities);
+const inCity = n => sorted.filter(c => c.city === n);
+const middle = n => { const [a, b] = cities[n].range; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+// 世界地图以太平洋为中心，美洲的经度加 360
+const pacific = ([x, y]) => [x < -25 ? x + 360 : x, y];
+const phone = () => innerWidth <= 640;
+const bounds = pts => pts.reduce((b, p) => b.extend(p), new ml.LngLatBounds());
+const go = (...p) => { location.hash = p.join('/'); };
+
+// 辖区外的灰色遮罩：整个世界挖掉一个圆角方形
+function mask(n) {
+  const [[w, s], [e, t]] = cities[n].range, [x, y] = middle(n), ring = [];
+  const k = v => Math.sign(v) * Math.abs(v) ** .4;
+  for (let i = 0; i <= 96; i++) {
+    const a = (i / 96) * 2 * Math.PI;
+    ring.push([x + (e - w) / 2 * k(Math.cos(a)), y + (t - s) / 2 * k(Math.sin(a))]);
+  }
+  const world = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]];
+  return [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [world, ring.reverse()] } }];
+}
+const line = pts => pts.length > 1 ? [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: pts } }] : [];
+const put = (id, features) => map.getSource(id).setData({ type: 'FeatureCollection', features });
+
+// 再缩小一级就回到世界地图，所以活动范围取“整个辖区刚好放下”时的两倍
+function limit() {
+  map.setMaxBounds(null);
+  map.setMinZoom(0);
+  const cam = map.cameraForBounds(cities[city].range, { padding: phone() ? 10 : 40 });
+  const c = ml.MercatorCoordinate.fromLngLat(ml.LngLat.convert(cam.center).wrap());
+  const size = 512 * 2 ** (cam.zoom - 1), { clientWidth: w, clientHeight: h } = map.getContainer();
+  const dx = w / size / 2 * 1.02, dy = h / size / 2 * 1.02;
+  const at = (x, y) => new ml.MercatorCoordinate(x, y).toLngLat();
+  exitZoom = cam.zoom - .7;
+  map.setMinZoom(cam.zoom - 1);
+  map.setMaxBounds([at(c.x - dx, c.y + dy), at(c.x + dx, c.y - dy)]);
+}
+function free() { map.setMaxBounds(null); map.setMinZoom(0); }
+
+function pin(html, label, at, cls, onclick) {
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = cls; el.innerHTML = html; el.onclick = onclick;
+  markers.push(new ml.Marker({ element: el, anchor: 'top' }).setLngLat(at).addTo(map));
+  el.setAttribute('aria-label', label);
+  return el;
+}
+const wipe = () => { markers.forEach(m => m.remove()); markers = []; };
+const clear = () => { wipe(); pins = []; };
+
+// 屏幕上挨得太近的餐厅叠成一沓。放到最大还分不开就各自显示。
+let shown = '';
+function groups() {
+  const near = phone() ? 52 : 64, out = [];
+  if (map.getZoom() >= 17.5) return pins.map(p => [p]);
+  for (const p of pins) {
+    const a = map.project(p.at);
+    const g = out.find(x => x.some(o => { const b = map.project(o.at); return Math.hypot(a.x - b.x, a.y - b.y) < near; }));
+    if (g) g.push(p); else out.push([p]);
+  }
+  // 后来的点可能把两组连在一起
+  for (let i = 0; i < out.length; i++) for (let j = out.length - 1; j > i; j--) {
+    if (out[i].some(p => out[j].some(o => { const a = map.project(p.at), b = map.project(o.at); return Math.hypot(a.x - b.x, a.y - b.y) < near; }))) { out[i].push(...out.splice(j, 1)[0]); j = out.length; }
+  }
+  return out;
+}
+function drawPins(force) {
+  const gs = groups(), key = gs.map(g => g.map(p => p.id).join('+')).join('|');
+  if (!force && key === shown) return;
+  shown = key;
+  wipe();
+  for (const g of gs) {
+    const tilt = [-5, 4, -2, 6][pins.indexOf(g[0]) % 4] + 'deg';
+    const el = g.length === 1
+      ? pin(`<span>${art(g[0])}</span>`, g[0].name, g[0].at, 'pin', () => go(city, g[0].id))
+      : pin(`<span>${art(g[0])}</span><b class="count">${g.length}</b>`, `${g.length} 家店：${g.map(p => p.name).join('、')}`, g[0].at, 'pin stack', () => {
+        const cam = map.cameraForBounds(bounds(g.map(p => p.at)), { padding: phone() ? 80 : 160, maxZoom: 18 });
+        // 至少放大一级，否则点了没有反应
+        map.easeTo({ center: cam.center, zoom: Math.max(cam.zoom, Math.min(18, map.getZoom() + 1)), duration: still ? 0 : 700 });
+      });
+    el.title = g.map(p => p.name).join('、');
+    el.dataset.ids = g.map(p => p.id).join(' ');
+    el.style.setProperty('--r', tilt);
+  }
+  mark();
+}
+const mark = () => markers.forEach(m => { const el = m.getElement(); if (el.dataset.ids) el.setAttribute('aria-pressed', el.dataset.ids.split(' ').includes(active)); });
+
+function fly(cam, done, instant) {
+  const me = ++trip;
+  map.stop();
+  const finish = () => { if (me === trip) done(); };
+  if (still || instant) { map.jumpTo(cam); return finish(); }
+  map.once('moveend', finish);
+  map.flyTo({ ...cam, duration: 2200 });
+}
+
+function showWorld(instant) {
+  city = null; settled = false;
+  clear(); free(); put('mask', []);
+  const pts = names.map(n => pacific(middle(n)));
+  put('thread', line(pts));
+  const cam = map.cameraForBounds(bounds(pts), { padding: phone() ? 60 : 200, maxZoom: 3 });
+  fly({ center: cam.center, zoom: cam.zoom }, () => names.forEach(n => {
+    const count = `${inCity(n).length} 宗案件`;
+    pin(`<span><b>${esc(n)}</b>${count}</span>`, `${n}，${count}`, pacific(middle(n)), 'citypin', () => go(n));
+  }), instant);
+}
+
+function showCity(n, instant) {
+  city = n; settled = false;
+  clear(); free(); put('thread', []); put('mask', []);
+  const here = inCity(n), c = here.find(x => x.id === active);
+  const cam = map.cameraForBounds(here.length ? bounds(here.map(x => x.at)) : cities[n].range, { padding: phone() ? 80 : 160, maxZoom: 14 });
+  fly(c ? { center: c.at, zoom: 14.5 } : { center: cam.center, zoom: cam.zoom }, () => {
+    map.jumpTo({ center: map.getCenter().wrap() });
+    put('mask', mask(n)); put('thread', line(here.map(x => x.at)));
+    pins = here;
+    limit();
+    drawPins(true);
+    settled = true;
+    focusCase();
+  }, instant);
+}
+
+// 打开卷宗时，让图钉留在没被卷宗遮住的那一侧
+function focusCase() {
+  mark();
+  const c = sorted.find(x => x.id === active);
+  if (c) map.easeTo({ center: c.at, zoom: Math.max(map.getZoom(), 14.5), offset: phone() ? [0, -innerHeight * .22] : [-250, 0], duration: still ? 0 : 700 });
+}
+
+function showPanel(c) {
+  $('#panel').hidden = !c;
+  if (!c) return;
+  $('#panel').innerHTML = `<button type="button" class="close" aria-label="合上卷宗">×</button>${sheet(c, `<p><a href="${base}files/#${c.id}">在档案柜中查看</a></p>`)}`;
+  $('#panel').scrollTop = 0;
+  $('.close').onclick = () => go(c.city);
+}
+
+function route(first) {
+  const [n, id] = hashParts(), next = cities[n] ? n : null;
+  const c = next && sorted.find(x => x.id === id && x.city === next);
+  active = c ? c.id : null;
+  $('#back').hidden = $('#where').hidden = !next;
+  $('#where').textContent = next || '';
+  showPanel(c);
+  if (!map) return;
+  if (first || next !== city) return next ? showCity(next, first) : showWorld(first);
+  if (city && settled) focusCase();
+}
+$('#back').onclick = () => go('');
+addEventListener('hashchange', () => route());
+addEventListener('keydown', e => { if (e.key === 'Escape' && city && !document.querySelector('dialog[open]') && !document.fullscreenElement) go(active ? city : ''); });
+route();
+
+try {
+  const made = new ml.Map({ container: 'map', style: mapStyle, center: [175, 35], zoom: 1.5, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+  made.touchZoomRotate.disableRotation();
+  made.keyboard.disableRotation();
+  made.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-left');
+  made.addControl(new ml.FullscreenControl({ container: document.body }), 'bottom-left');
+  await new Promise(r => made.once('style.load', r));
+  map = window.board = made;
+  const empty = { type: 'FeatureCollection', features: [] };
+  map.addSource('mask', { type: 'geojson', data: empty, tolerance: 0 });
+  map.addSource('thread', { type: 'geojson', data: empty });
+  map.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': '#5e6662', 'fill-opacity': .72, 'fill-antialias': false } });
+  map.addLayer({ id: 'thread', type: 'line', source: 'thread', paint: { 'line-color': '#b4232a', 'line-width': 2.5 } });
+  map.on('zoomend', () => { if (city && settled && map.getZoom() < exitZoom) go(''); });
+  map.on('resize', () => { if (city && settled) limit(); });
+  map.on('zoom', () => { if (city && settled) drawPins(); });
+  route(true);
+} catch (e) { console.error(e); $('#maperr').hidden = false; }
