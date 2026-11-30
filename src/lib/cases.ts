@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import { toWgs } from './coords';
+import { markProblems } from './marks.mjs';
 import { fingerprint } from './source.mjs';
 
 export type Lang = 'zh' | 'en';
@@ -15,6 +16,7 @@ export async function loadCases(lang: Lang) {
     const problems = [];
     if (!read(dir, 'zh') !== !read(dir, 'en')) problems.push('zh.md 和 en.md 只有一个有内容');
     if (d.en_source !== fingerprint(d, read(dir, 'zh'))) problems.push(`中文改过，英文还没跟上。更新英文后运行 npm run stamp -- ${m[1]}`);
+    problems.push(...markProblems(read(dir, 'zh'), read(dir, 'en')));
     // 写稿时只提醒，正式构建才拦下
     for (const p of problems) if (import.meta.env.DEV) console.warn(`[${dir}] ${p}`); else throw new Error(`[${dir}] ${p}`);
     const files = await Promise.all((d.photos?.files ?? []).map(async ({ src, note }) => {

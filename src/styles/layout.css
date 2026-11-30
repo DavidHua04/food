@@ -120,3 +120,6 @@ html:lang(en) .tab { font-size: 18px; max-width: 86%; white-space: nowrap; overf
 }
 @media (max-width: 340px) { html:lang(en) .bar h1 { font-size: 15px; } html:lang(en) .chip { font-size: 13px; } html:lang(en) .citypin b { font-size: 15px; } html:lang(en) .citypin > span { font-size: 12px; } }
 .dishes li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } .price { white-space: nowrap; }
+/* 红铅笔划线 */
+.say mark { color: inherit; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='9' fill='none' stroke='%23c23a2b' stroke-linecap='round'%3E%3Cpath d='M-2 5C24 3 45 6 70 5S118 3.4 142 4.6 196 6.4 220 5 250 4.2 262 5' stroke-width='2.3' opacity='.75'/%3E%3Cpath d='M-2 5.7C30 4.2 52 6.6 84 5.6S150 5 176 5.8 238 4.6 262 5.7' stroke-width='1' opacity='.6' stroke-dasharray='19 2 33 3'/%3E%3C/svg%3E") repeat-x 0 100%; padding-bottom: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (forced-colors: active) { .say mark { background: none; text-decoration: underline 2px; } }

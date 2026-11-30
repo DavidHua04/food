@@ -1,3 +1,4 @@
+import { unmark } from '../lib/marks.mjs';
 import { $, base, cities, sorted, month, esc, sheet, hashParts, place, t } from './shared.js';
 
 const wide = matchMedia('(min-width: 901px)');
@@ -7,7 +8,7 @@ const pick = k => $('#' + k).value;
 function render(moved) {
   const id = hashParts()[0], q = pick('q').trim().toLowerCase();
   const list = sorted.filter(c => (!pick('city') || c.city === pick('city'))
-    && [c.name, place(c), c.text, ...c.dishes.map(d => d.name)].join(' ').toLowerCase().includes(q)).reverse();
+    && [c.name, place(c), unmark(c.text ?? ''), ...c.dishes.map(d => d.name)].join(' ').toLowerCase().includes(q)).reverse();
   const open = list.find(c => c.id === id) || (wide.matches ? list[0] : null);
   const paper = c => sheet(c, `<p><a href="${base}#${c.city}/${c.id}">${t.onBoard}</a></p>`);
   $('#drawer').innerHTML = list.map((c, i) => `<li class="folder ${c === open ? 'open' : ''}" style="--n:${i % 4}">
