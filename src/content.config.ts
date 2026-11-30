@@ -3,22 +3,27 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { cities } from './cities';
 
+const both = z.object({ zh: z.string().min(1), en: z.string().min(1) }).strict();
 const cases = defineCollection({
-  // 文件名是“序号-id.md”，序号决定先后
-  loader: glob({ base: './src/cases', pattern: '*.md', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
+  // 文件夹名是“序号-id”，序号决定先后。笔记在同一文件夹的 zh.md 和 en.md。
+  loader: glob({ base: './src/cases', pattern: '*/info.yaml', generateId: ({ entry }) => entry.split('/')[0] }),
   schema: ({ image }) => z.object({
-    name: z.string(),
+    name: both,
     city: z.string().refine(c => c in cities, '先在 src/cities.ts 里加上这个城市'),
-    area: z.string(),
+    area: both,
     at: z.tuple([z.number().min(-180).max(180), z.number().min(-85).max(85)]), // [经度, 纬度]
     coords: z.enum(['wgs84', 'gcj02', 'bd09']).default('wgs84'),
-    date: z.string().regex(/^\d{4}-\d{2}$/, '日期写成 2026-02 这样').optional(),
-    dishes: z.array(z.object({ name: z.string(), price: z.union([z.string(), z.number()]).transform(String) })).min(1),
+    // 二选一：Google 的 place ID，或其他地图的网址
+    place: z.string().regex(/^ChIJ[\w-]{23}$/, 'place 用 scripts/map-link.mjs 取得').optional(),
+    link: z.url({ protocol: /^https$/ }).optional(),
+    date: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, '日期写成 "2026-02" 这样').optional(),
+    dishes: z.array(both.extend({ price: z.union([z.string().min(1), z.number()]).transform(String) }).strict()).min(1),
     photos: z.object({
-      label: z.string().optional(),
-      files: z.array(z.object({ src: image(), note: z.string().optional() })).min(1),
-    }).optional(),
+      label: both.optional(),
+      files: z.array(z.object({ src: image(), note: both.optional() }).strict()).min(1),
+    }).strict().optional(),
+    en_source: z.string().optional(), // 由 npm run stamp 写入
     sample: z.boolean().default(false),
-  }).strict(),
+  }).strict().refine(d => !(d.place && d.link), 'place 和 link 只填一个'),
 });
 export const collections = { cases };

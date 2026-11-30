@@ -1,20 +1,32 @@
 import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import { toWgs } from './coords';
+import { fingerprint } from './source.mjs';
 
-export async function loadCases() {
+export type Lang = 'zh' | 'en';
+const texts = import.meta.glob('../cases/*/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const read = (dir: string, lang: Lang) => texts[`../cases/${dir}/${lang}.md`]?.replace(/\r\n/g, '\n').trim() || undefined;
+
+export async function loadCases(lang: Lang) {
   const entries = (await getCollection('cases')).sort((a, b) => a.id.localeCompare(b.id, 'en'));
-  const list = await Promise.all(entries.map(async ({ id: file, data: d, body }) => {
-    const m = file.match(/^\d{3}-([a-z0-9-]+)$/);
-    if (!m) throw new Error(`src/cases/${file}.md 的文件名要写成 001-english-id.md`);
+  const list = await Promise.all(entries.map(async ({ id: dir, data: d }) => {
+    const m = dir.match(/^\d{3}-([a-z0-9-]+)$/);
+    if (!m) throw new Error(`src/cases/${dir} 的文件夹名要写成 001-english-id`);
+    const problems = [];
+    if (!read(dir, 'zh') !== !read(dir, 'en')) problems.push('zh.md 和 en.md 只有一个有内容');
+    if (d.en_source !== fingerprint(d, read(dir, 'zh'))) problems.push(`中文改过，英文还没跟上。更新英文后运行 npm run stamp -- ${m[1]}`);
+    // 写稿时只提醒，正式构建才拦下
+    for (const p of problems) if (import.meta.env.DEV) console.warn(`[${dir}] ${p}`); else throw new Error(`[${dir}] ${p}`);
     const files = await Promise.all((d.photos?.files ?? []).map(async ({ src, note }) => {
       const long = Math.max(src.width, src.height), w = (max: number) => Math.round(src.width * Math.min(1, max / long));
       const [full, thumb] = await Promise.all([1600, 640].map(n => getImage({ src, width: w(n), format: 'webp' })));
-      return { src: full.src, thumb: thumb.src, note };
+      return { src: full.src, thumb: thumb.src, note: note?.[lang] };
     }));
+    const google = d.place && 'https://www.google.com/maps/search/?' + new URLSearchParams({ api: '1', query: d.name[lang], query_place_id: d.place, ...(lang === 'en' && { hl: 'en' }) });
     return {
-      id: m[1], name: d.name, city: d.city, area: d.area, at: toWgs(d.at, d.coords), date: d.date, dishes: d.dishes,
-      text: body?.trim() || undefined, photos: files.length ? { label: d.photos?.label, files } : undefined, sample: d.sample,
+      id: m[1], name: d.name[lang], city: d.city, area: d.area[lang], at: toWgs(d.at, d.coords), map: google || d.link, date: d.date,
+      dishes: d.dishes.map(x => ({ name: x[lang], price: x.price })), text: read(dir, lang),
+      photos: files.length ? { label: d.photos?.label?.[lang], files } : undefined, sample: d.sample,
     };
   }));
   const ids = list.map(c => c.id), twice = ids.find((x, i) => ids.indexOf(x) !== i);

@@ -1,0 +1,32 @@
+name:
+  zh: 雾港面馆
+  en: Fog Harbour Noodles
+city: vancouver
+area:
+  zh: Mount Pleasant
+  en: Mount Pleasant
+at:
+  - -123.1008
+  - 49.2634
+date: 2026-02
+dishes:
+  - zh: 担担面
+    en: Dan dan noodles
+    price: $15
+  - zh: 红油抄手
+    en: Wontons in chili oil
+    price: $12
+photos:
+  label:
+    zh: 那天的雨
+    en: The rain that day
+  files:
+    - src: ../../photos/dandan/1.webp
+      note:
+        zh: 照片说明写在这里，不写也行。
+        en: A caption goes here, or nothing at all.
+    - src: ../../photos/dandan/2.webp
+    - src: ../../photos/dandan/3.webp
+    - src: ../../photos/dandan/4.webp
+sample: true
+en_source: "2c911571a58b"

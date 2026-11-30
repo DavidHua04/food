@@ -1,36 +1,43 @@
-# 食案卷宗
+# 食案卷宗 / The Food Files
 
-吃过的餐厅和菜。网址：https://davidhua04.github.io/food/
+吃过的餐厅和菜。英文：https://davidhua04.github.io/food/ ，中文：https://davidhua04.github.io/food/zh/
+
+两版各自独立，没有切换按钮。事实只存一份，文字存两份。
 
 ## 加一家店
 
-在 `src/cases/` 新建 `序号-英文id.md`，例如 `007-noodle.md`。序号决定先后，也决定红线的顺序。
+在这个文件夹打开 Claude Code，用 `/add-meal`。手动写的话，新建 `src/cases/序号-英文id/`，序号决定先后，也决定红线的顺序：
 
-```markdown
----
-name: 店名
-city: 温哥华
-area: 地点
-at: [-123.1008, 49.2634]
+- `info.yaml`：事实
+- `zh.md`、`en.md`：笔记，纯文字，换行和空行照原样显示。要么都有，要么都没有。
+
+```yaml
+name: { zh: 店名, en: Name }
+city: vancouver            # 见 src/cities.ts
+area: { zh: 地点, en: Place }
+at: [-123.1008, 49.2634]   # [经度, 纬度]
 dishes:
-  - { name: 菜名, price: "$15" }
----
-随便写，换行和空行照原样显示。不写也行。
+  - { zh: 菜名, en: Dish, price: "$15" }
+# 以下可以不填
+date: "2026-02"
+coords: gcj02              # at 来自高德、腾讯；百度写 bd09；不写就是 WGS-84
+place: ChIJ...             # Google 地图，用 node scripts/map-link.mjs 取得
+link: https://...          # 其他地图的网址，和 place 二选一
+photos:
+  label: { zh: 信封上的字, en: On the envelope }
+  files:
+    - src: ../../photos/id/1.webp
+      note: { zh: 说明, en: Caption }
 ```
 
-可以不填的：
+照片先用 `npm run photo -- <id> <原图>` 处理（缩小、去掉 EXIF 和 GPS）。印象图见 `DRAWING.md`。新城市先加到 `src/cities.ts`。`sample: true` 是虚构样例的标记。
 
-- `date: "2026-02"`
-- `coords: gcj02`：`at` 是从高德、腾讯抄的；百度写 `bd09`。不写就是 WGS-84（Google 国外、OSM）。`at` 是 [经度, 纬度]。
-- `photos`：照片先用 `npm run photo -- <id> <原图>` 处理（缩小、去掉 EXIF 和 GPS），再照它打印的内容填。
-- 印象图：见 `DRAWING.md`，写进 `src/client/drawings.js`。
-
-新城市先加到 `src/cities.ts`。`sample: true` 是虚构样例的标记，有这种店时页面会显示提示。
+英文更新好以后运行 `npm run stamp -- <id>`。以后中文改了而英文没跟上，构建会报错。
 
 ## 命令
 
-- `npm run dev`：边写边看，http://localhost:4321/food/
-- `npm run build`：检查照片和数据，再构建
+- `npm run dev`：边写边看，http://localhost:4321/food/ 和 http://localhost:4321/food/zh/
+- `npm run build`：检查照片、数据和两版是否同步，再构建
 - `npm run preview`：看构建结果
 
-推送到 `main` 后由 GitHub Actions 发布（仓库 Settings → Pages → Source 选 GitHub Actions）。
+推送到 `main` 后由 GitHub Actions 发布。`local/` 里是原始回答和文风说明，不提交，换电脑要自己备份。

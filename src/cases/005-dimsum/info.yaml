@@ -1,0 +1,23 @@
+name:
+  zh: 南岸茶楼
+  en: South Bank Teahouse
+city: shenzhen
+area:
+  zh: 福田
+  en: Futian
+at:
+  - 114.0579
+  - 22.5362
+date: 2026-07
+dishes:
+  - zh: 虾饺
+    en: Shrimp dumplings
+    price: ¥36
+  - zh: 豉汁凤爪
+    en: Chicken feet in black bean sauce
+    price: ¥28
+  - zh: 流沙包
+    en: Molten custard buns
+    price: ¥24
+sample: true
+en_source: "aa3df0df8ad6"

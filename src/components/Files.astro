@@ -1,0 +1,20 @@
+---
+import Page from '../layouts/Page.astro';
+import { root, text } from '../lib/text';
+const { lang } = Astro.props as { lang: 'zh' | 'en' };
+const t = text[lang];
+---
+<Page lang={lang} title={`${t.files} - ${t.site}`} path="files/">
+<div class="room">
+<header class="top"><h1><a href={root(lang) + 'files/'}>{t.files}</a></h1><a class="chip" href={root(lang)}>{t.board}</a></header>
+<form class="tools" id="tools">
+<label>{t.find}<input id="q" type="search" placeholder={t.findHint}></label>
+<label>{t.city}<select id="city"><option value="">{t.all}</option></select></label>
+</form>
+<main class="split"><ol class="drawer" id="drawer"></ol><section class="reader" id="reader" aria-label={t.panel}></section></main>
+</div>
+<script>
+  import '../client/files.js';
+  import '../client/photos.js';
+</script>
+</Page>

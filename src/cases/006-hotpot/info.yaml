@@ -1,0 +1,23 @@
+name:
+  zh: 夜班牛肉火锅
+  en: Night Shift Beef Hot Pot
+city: shenzhen
+area:
+  zh: 南山
+  en: Nanshan
+at:
+  - 113.9402
+  - 22.5332
+date: 2026-08
+dishes:
+  - zh: 吊龙
+    en: Beef top blade
+    price: ¥58
+  - zh: 手打牛丸
+    en: Hand-pounded beef balls
+    price: ¥38
+photos:
+  files:
+    - src: ../../photos/hotpot/1.webp
+sample: true
+en_source: "d3803859d7fc"

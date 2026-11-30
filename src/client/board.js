@@ -1,6 +1,6 @@
 import * as ml from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-import { $, base, cities, esc, still, sorted, art, sheet, hashParts } from './shared.js';
+import { $, base, cities, esc, still, sorted, art, sheet, hashParts, say, t } from './shared.js';
 import { mapStyle } from './mapstyle.js';
 
 ml.setWorkerUrl(workerUrl);
@@ -78,12 +78,12 @@ function drawPins(force) {
     const tilt = [-5, 4, -2, 6][pins.indexOf(g[0]) % 4] + 'deg';
     const el = g.length === 1
       ? pin(`<span>${art(g[0])}</span>`, g[0].name, g[0].at, 'pin', () => go(city, g[0].id))
-      : pin(`<span>${art(g[0])}</span><b class="count">${g.length}</b>`, `${g.length} 家店：${g.map(p => p.name).join('、')}`, g[0].at, 'pin stack', () => {
+      : pin(`<span>${art(g[0])}</span><b class="count">${g.length}</b>`, say(t.stack, g.length) + g.map(p => p.name).join(t.list), g[0].at, 'pin stack', () => {
         const cam = map.cameraForBounds(bounds(g.map(p => p.at)), { padding: phone() ? 80 : 160, maxZoom: 18 });
         // 至少放大一级，否则点了没有反应
         map.easeTo({ center: cam.center, zoom: Math.max(cam.zoom, Math.min(18, map.getZoom() + 1)), duration: still ? 0 : 700 });
       });
-    el.title = g.map(p => p.name).join('、');
+    el.title = g.map(p => p.name).join(t.list);
     el.dataset.ids = g.map(p => p.id).join(' ');
     el.style.setProperty('--r', tilt);
   }
@@ -114,8 +114,8 @@ function showWorld(instant) {
   put('thread', line(pts));
   const cam = worldCam();
   fly({ center: cam.center, zoom: cam.zoom }, () => names.forEach(n => {
-    const count = `${inCity(n).length} 宗案件`;
-    pin(`<span><b>${esc(n)}</b>${count}</span>`, `${n}，${count}`, pacific(middle(n)), 'citypin', () => go(n));
+    const count = say(t.cases, inCity(n).length);
+    pin(`<span><b>${esc(cities[n].name)}</b>${count}</span>`, cities[n].name + t.sep + count, pacific(middle(n)), 'citypin', () => go(n));
   }), instant);
 }
 
@@ -145,7 +145,7 @@ function focusCase() {
 function showPanel(c) {
   $('#panel').hidden = !c;
   if (!c) return;
-  $('#panel').innerHTML = `<button type="button" class="close" aria-label="合上卷宗">×</button>${sheet(c, `<p><a href="${base}files/#${c.id}">在档案柜中查看</a></p>`)}`;
+  $('#panel').innerHTML = `<button type="button" class="close" aria-label="${t.close}">×</button>${sheet(c, `<p><a href="${base}files/#${c.id}">${t.inFiles}</a></p>`)}`;
   $('#panel').scrollTop = 0;
   $('.close').onclick = () => go(c.city);
 }
@@ -155,7 +155,7 @@ function route(first) {
   const c = next && sorted.find(x => x.id === id && x.city === next);
   active = c ? c.id : null;
   $('#back').hidden = $('#where').hidden = !next;
-  $('#where').textContent = next || '';
+  $('#where').textContent = next ? cities[next].name : '';
   showPanel(c);
   if (!map) return;
   if (first || next !== city) return next ? showCity(next, first) : showWorld(first);
@@ -167,7 +167,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && city && !document.q
 route();
 
 try {
-  const made = new ml.Map({ container: 'map', style: mapStyle, center: [175, 35], zoom: 1.5, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false });
+  const made = new ml.Map({ container: 'map', style: mapStyle, center: [175, 35], zoom: 1.5, attributionControl: false, locale: { 'NavigationControl.ZoomIn': t.zoomIn, 'NavigationControl.ZoomOut': t.zoomOut, 'FullscreenControl.Enter': t.full, 'FullscreenControl.Exit': t.exitFull }, dragRotate: false, pitchWithRotate: false, touchPitch: false });
   made.touchZoomRotate.disableRotation();
   made.keyboard.disableRotation();
   made.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-left');

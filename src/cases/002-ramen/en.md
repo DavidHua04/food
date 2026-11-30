@@ -1,0 +1,1 @@
+The broth was unbelievably good and the noodles were unbelievably soft. I cannot tell whether the cook slipped up or the house likes them that way. The soft-boiled egg is the only piece of evidence beyond doubt.

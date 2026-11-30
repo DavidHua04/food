@@ -1,18 +1,6 @@
 ---
-import Page from '../../layouts/Page.astro';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import View from "../../components/Files.astro";
+import "@fontsource/courier-prime/400.css";
+import "@fontsource/courier-prime/700.css";
 ---
-<Page title="档案柜 - 食案卷宗">
-<div class="room">
-<header class="top"><h1><a href={base + 'files/'}>档案柜</a></h1><a class="chip" href={base}>线索板</a></header>
-<form class="tools" id="tools">
-<label>查找<input id="q" type="search" placeholder="店名、菜名、地点，或笔记里的任何字"></label>
-<label>城市<select id="city"><option value="">全部</option></select></label>
-</form>
-<main class="split"><ol class="drawer" id="drawer"></ol><section class="reader" id="reader" aria-label="打开的卷宗"></section></main>
-</div>
-<script>
-  import '../../client/files.js';
-  import '../../client/photos.js';
-</script>
-</Page>
+<View lang="en" />

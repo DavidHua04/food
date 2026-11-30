@@ -1,0 +1,17 @@
+name:
+  zh: 灰鸥早午餐
+  en: Grey Gull Brunch
+city: vancouver
+area:
+  zh: Kitsilano
+  en: Kitsilano
+at:
+  - -123.1552
+  - 49.2683
+date: 2026-05
+dishes:
+  - zh: 班尼迪克蛋
+    en: Eggs Benedict
+    price: $26
+sample: true
+en_source: "afc5cd0e24f4"

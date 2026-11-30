@@ -1,3 +1,8 @@
 node_modules/
 dist/
 .astro/
+
+# 原始回答和文风，只留在本地
+local/
+.claude/*
+!.claude/skills/

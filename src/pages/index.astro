@@ -1,16 +1,6 @@
 ---
-import Page from '../layouts/Page.astro';
-import 'maplibre-gl/dist/maplibre-gl.css';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import View from "../components/Board.astro";
+import "@fontsource/courier-prime/400.css";
+import "@fontsource/courier-prime/700.css";
 ---
-<Page title="食案卷宗" bodyClass="board">
-<div id="map"></div>
-<header class="bar"><h1><a href="#">食案卷宗</a></h1><button class="chip" id="back" type="button" hidden>返回世界地图</button><span class="chip" id="where" hidden></span><a class="chip" href={base + 'files/'}>档案柜</a></header>
-<aside id="panel" aria-label="卷宗" hidden></aside>
-<p id="maperr" hidden>地图没有加载出来。检查网络后刷新，或先去档案柜查看。</p>
-<p class="credit"><a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> 数据 <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
-<script>
-  import '../client/board.js';
-  import '../client/photos.js';
-</script>
-</Page>
+<View lang="en" />

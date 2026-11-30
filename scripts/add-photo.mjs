@@ -12,5 +12,5 @@ for (const f of inputs) {
   const out = `${dir}/${++n}.webp`;
   try { await sharp(f).rotate().resize(LONG, LONG, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(out); }
   catch (e) { console.error(`${f} 处理失败：${e.message}（HEIC 请先导出成 JPG）`); process.exit(1); }
-  console.log(`    - src: ../photos/${id}/${n}.webp`);
+  console.log(`    - src: ../../photos/${id}/${n}.webp`);
 }
