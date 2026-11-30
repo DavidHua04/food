@@ -27,5 +27,10 @@
 | 虾饺 | shrimp dumplings |
 | 吊龙 | beef top blade |
 | 流沙包 | molten custard buns |
+| 红烧肉 | red-braised pork（第一次出现时解释：pork belly braised in soy sauce and sugar） |
+| 煲仔饭 | claypot rice |
+| 锅巴 | crust |
+| 甜咸口 | sweet and salty |
+| 柴（肉） | dry |
 
 拼写用加拿大英语（flavour, colour, centre）。

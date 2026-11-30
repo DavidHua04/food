@@ -1,0 +1,22 @@
+name:
+  zh: España Restaurant
+  en: España Restaurant
+city: vancouver
+area:
+  zh: West End
+  en: West End
+at:
+  - -123.1404
+  - 49.28805
+date: "2026-11"
+dishes:
+  - zh: Chicharrones
+    en: Chicharrones
+    price: "$13"
+  - zh: Crispy Anchovy Stuffed Olives
+    en: Crispy Anchovy Stuffed Olives
+    price: "$8"
+  - zh: Daily Paella
+    en: Daily Paella
+    price: "$65"
+en_source: "8ef8a8ac8ca5"
