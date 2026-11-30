@@ -32,5 +32,9 @@
 | 锅巴 | crust |
 | 甜咸口 | sweet and salty |
 | 柴（肉） | dry |
+| 美式烤肉 | American barbecue |
+| 烤肉酱 | barbecue sauce |
+| 腻 | rich（过腻：too rich） |
+| poutine | poutine（第一次出现时解释；这家写 fries with cheese，没提肉汁就不写 gravy） |
 
 拼写用加拿大英语（flavour, colour, centre）。
