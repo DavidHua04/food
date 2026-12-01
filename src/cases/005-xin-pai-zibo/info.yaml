@@ -1,0 +1,19 @@
+name:
+  zh: 新派淄博烧烤
+  en: Xin Pai Zibo BBQ
+city: vancouver
+area:
+  zh: 列治文
+  en: Richmond
+at:
+  - -123.1277838
+  - 49.1775517
+place: ChIJW0VKawB1hlQRjbqaJfklHYA
+dishes:
+  - zh: 自助烧烤（大人）
+    en: All-You-Can-Eat Barbecue (Adult)
+    price: "$38.99"
+  - zh: 自助烧烤（小孩，110–140cm）
+    en: All-You-Can-Eat Barbecue (Child, 110–140 cm)
+    price: "$18.50"
+en_source: "1fa585b36ca1"

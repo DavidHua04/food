@@ -50,5 +50,12 @@
 | 臊子面 | saozi noodles（第一次出现时解释：noodles with a minced meat topping） |
 | 腊汁肉夹馍 | lazhi roujiamo（第一次出现时解释：meat in a flatbread） |
 | biangbiang面 / 扯面 / 韭叶 / 细面 | biangbiang / chemian / jiuye / thin noodles（前三种第一次出现时解释） |
+| 自助烧烤 | all-you-can-eat barbecue |
+| 串串（烤） | grilled skewers |
+| 手工小饼 | handmade flatbread |
+| 煎锅（这家菜单） | pan grill |
+| 牛胸口油 | beef brisket fat |
+| 奶香 | milky aroma |
+| 油烟 | cooking fumes |
 
 拼写用加拿大英语（flavour, colour, centre）。
