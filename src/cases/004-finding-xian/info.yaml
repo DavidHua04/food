@@ -1,0 +1,22 @@
+name:
+  zh: 寻秦记·大明家
+  en: Finding Xi’an Restaurant
+city: vancouver
+area:
+  zh: 列治文
+  en: Richmond
+at:
+  - -123.1316971
+  - 49.1871896
+place: ChIJI8gQbr91hlQRvr9qpnvVX9Q
+dishes:
+  - zh: 油泼面
+    en: Hot Oil Noodles
+    price: "$12.99"
+  - zh: 臊子面
+    en: Saozi Noodles
+    price: "$13.99"
+  - zh: 腊汁肉夹馍
+    en: Lazhi Roujiamo
+    price: "$6.99"
+en_source: "6ce40c3c123f"

@@ -9,4 +9,6 @@ export const drawings = {
   'memphis-blues': `<path fill="${M}" d="M16 52 10 22l10-2 7 32ZM28 52 25 12h11l2 40ZM41 52l3-36 11 1-3 35ZM54 52l8-30 10 3-7 27Z"/><path fill="${P}" d="M8 50h66l-8 50H16Z"/><path fill="${P}" d="M72 64h40l-6 38H78Z"/><path fill="${R}" d="M75 82h34l-3 20H78Z"/><path d="M68 64h46"/>`,
   // 金海阁：老阿姨推来的小推车，上面摞着蒸笼
   'golden-ocean': `<path d="M16 64v30M14 92h84M96 92V34h14"/><path fill="${P}" d="M12 64h84v16H12Z"/><path fill="${M}" d="M28 44h56v20H28ZM28 24h56v20H28Z"/><path fill="${P}" d="M26 24q4-12 30-12t30 12Z"/><path d="M28 34h56M28 54h56"/><circle fill="${R}" cx="56" cy="11" r="4"/><circle fill="${P}" cx="26" cy="97" r="8"/><circle fill="${P}" cx="84" cy="97" r="8"/>`,
+  // 寻秦记：一碗面，筷子挑起一根裤带宽的 biangbiang 面
+  'finding-xian': `<path fill="${P}" d="M40 70V30q0-14 14-14t14 14v40H54V34q0-2-2-2t-2 2v36Z"/><path d="M112 10 34 28M114 20 34 36"/><path fill="${M}" d="M12 68h96q-2 30-32 36H44Q14 98 12 68Z"/><path stroke="none" fill="${R}" d="M20 82h80l-3 7H23Z"/><path d="M8 68h104"/>`,
 };

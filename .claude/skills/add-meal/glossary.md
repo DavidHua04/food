@@ -45,5 +45,10 @@
 | 皮蛋瘦肉粥 | congee with century egg and lean pork |
 | 柴鱼猪骨粥 | congee with dried fish and pork bone |
 | 烟火气 | lively, everyday charm |
+| 中规中矩 | middle-of-the-road |
+| 油泼面 | hot oil noodles（第一次出现时解释） |
+| 臊子面 | saozi noodles（第一次出现时解释：noodles with a minced meat topping） |
+| 腊汁肉夹馍 | lazhi roujiamo（第一次出现时解释：meat in a flatbread） |
+| biangbiang面 / 扯面 / 韭叶 / 细面 | biangbiang / chemian / jiuye / thin noodles（前三种第一次出现时解释） |
 
 拼写用加拿大英语（flavour, colour, centre）。
