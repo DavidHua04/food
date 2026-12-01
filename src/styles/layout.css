@@ -112,10 +112,10 @@ html:lang(en) :is(h1, .sheet h2) { letter-spacing: 0; }
 html:lang(en) .say { font-size: 18px; line-height: 1.65; }
 html:lang(en) .sheet h2 { text-wrap: balance; }
 html:lang(en) .envelope b { font-size: 19px; }
-html:lang(en) .tab { font-size: 18px; max-width: 86%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-left: calc(var(--n) * 8%); }
+html:lang(en) .tab { font-size: 18px; --step: 8%; max-width: min(86%, 100% - var(--n) * var(--step)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-left: calc(var(--n) * var(--step)); }
 @media (max-width: 640px) {
   html:lang(en) .bar h1 { font-size: 18px; } html:lang(en) .chip { font-size: 15px; }
-  html:lang(en) .tab { font-size: 17px; margin-left: calc(var(--n) * 3%); }
+  html:lang(en) .tab { font-size: 17px; --step: 3%; }
   html:lang(en) .citypin b { font-size: 17px; } html:lang(en) .citypin > span { font-size: 14px; }
 }
 @media (max-width: 340px) { html:lang(en) .bar h1 { font-size: 15px; } html:lang(en) .chip { font-size: 13px; } html:lang(en) .citypin b { font-size: 15px; } html:lang(en) .citypin > span { font-size: 12px; } }
