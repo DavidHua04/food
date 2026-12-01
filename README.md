@@ -22,6 +22,7 @@ dishes:
   - { zh: 菜名, en: Dish, price: "$15" }
 # 以下可以不填
 date: "2026-02"
+visits: 6                  # 吃过几次，到店和外带合计；记不清写 { at_least: 12 }；没写就不显示
 coords: gcj02              # at 来自高德、腾讯；百度写 bd09；不写就是 WGS-84
 place: ChIJ...             # Google 地图，用 node scripts/map-link.mjs 取得
 link: https://...          # 其他地图的网址，和 place 二选一

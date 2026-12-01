@@ -26,7 +26,7 @@ export async function loadCases(lang: Lang) {
     }));
     const google = d.place && 'https://www.google.com/maps/search/?' + new URLSearchParams({ api: '1', query: d.name[lang], query_place_id: d.place, ...(lang === 'en' && { hl: 'en' }) });
     return {
-      id: m[1], name: d.name[lang], city: d.city, area: d.area[lang], at: toWgs(d.at, d.coords), map: google || d.link, date: d.date,
+      id: m[1], name: d.name[lang], city: d.city, area: d.area[lang], at: toWgs(d.at, d.coords), map: google || d.link, date: d.date, visits: d.visits,
       dishes: d.dishes.map(x => ({ name: x[lang], price: x.price })), text: read(dir, lang),
       photos: files.length ? { label: d.photos?.label?.[lang], files } : undefined, sample: d.sample,
     };

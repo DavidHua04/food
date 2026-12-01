@@ -1,6 +1,7 @@
 export const { lang, t, base, cities, homes, cases } = JSON.parse(document.getElementById('data').textContent);
 import { toHtml } from '../lib/marks.mjs';
 import { drawings } from './drawings.js';
+import { tally } from './visits.js';
 
 export const $ = s => document.querySelector(s);
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,7 +18,8 @@ export const art = c => `<svg viewBox="0 0 120 112" fill="none" stroke="#26302c"
 export const sheet = (c, link) => `<article class="sheet"><h2>${say(t.title, esc(c.name))}</h2>
 <div class="side"><div class="photo">${art(c)}</div></div>
 <div class="body"><dl><dt>${t.where}</dt><dd>${c.map ? `<a href="${esc(c.map)}" target="_blank" rel="noopener" title="${t.openMap}">${esc(place(c))}</a>` : esc(place(c))}</dd>
-${c.date ? `<dt>${t.when}</dt><dd>${month(c.date)}</dd>` : ''}</dl>
+${c.date ? `<dt>${t.when}</dt><dd>${month(c.date)}</dd>` : ''}
+${c.visits ? `<dt>${t.times}</dt><dd>${tally(c.visits, lang, t, say)}</dd>` : ''}</dl>
 <h3>${t.dishes}</h3><ul class="dishes">${c.dishes.map(d => `<li><b>${esc(d.name)}</b><span class="price">${esc(d.price)}</span></li>`).join('')}</ul></div>
 <div class="notes">${c.text ? `<h3>${t.notes}</h3><div class="say">${toHtml(esc(c.text))}</div>` : ''}
 ${link || ''}</div></article>${c.photos?.files.length ? `<button type="button" class="envelope" data-photos="${esc(c.id)}"><b>${esc(c.photos.label || t.photos)}</b><span>${say(t.count, c.photos.files.length)}</span></button>` : ''}`;

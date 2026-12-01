@@ -202,3 +202,21 @@ html:lang(en) .to-files span { font-size: 17px; } html:lang(en) .to-board { font
 }
 @media (max-width: 340px) { html:lang(en) .seal { display: none; } html:lang(en) .board h1 { font-size: 14px; } html:lang(en) .room h1.plate { font-size: 16px; } .top { gap: 8px; } .room h1.plate { padding-inline: 4px; } }
 @media (max-width: 340px) { html:lang(en) .board h1 { font-size: 13px; letter-spacing: 0; } html:lang(en) .board h1 a { padding: 6px 8px; } html:lang(en) .to-files span { font-size: 11.5px; padding: 0 2px; } html:lang(en) .bar .to-files { padding-inline: 6px; } }
+/* 去过几次：正字、旧针孔、磨旧的档案夹 */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tally { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; min-height: 1.75em; position: relative; }
+.tally svg { width: 25px; height: 24px; fill: none; stroke: var(--carbon); stroke-width: 2.1; stroke-linecap: round; transform: rotate(var(--t)); }
+.tally-note { font-family: var(--kai); color: var(--carbon); margin-left: 5px; }
+.pin > span { position: relative; }
+.hole { position: absolute; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: #4a4238; box-shadow: 0 0 0 1px #0000001f, 1px 1px 0 1px #ffffffb0; }
+.folder[data-wear] .tab { position: relative; background-image: linear-gradient(#8a642b00 55%, #8a642b26), radial-gradient(ellipse at 100% 0, #8a642b4d, #8a642b00 38px); clip-path: polygon(12px 0, calc(100% - 12px - var(--fold)) 0, calc(100% - 8px) var(--fold), 100% 100%, 0 100%); padding-right: calc(24px + var(--fold) / 2); }
+.folder[data-wear] .tab::after { content: ""; position: absolute; right: 8px; top: 0; width: calc(var(--fold) + 4px); height: var(--fold); background: #f0dcae; clip-path: polygon(0 0, 100% 100%, 12% 92%); }
+.folder[data-wear="1"] { --fold: 7px; } .folder[data-wear="2"] { --fold: 11px; } .folder[data-wear="3"] { --fold: 15px; }
+.folder[data-wear] .front { background-image: linear-gradient(to right, #8a642b1f, #8a642b00 26px calc(100% - 26px), #8a642b1f); }
+.folder[data-wear="3"] .front { background-image: linear-gradient(to right, #8a642b3d, #8a642b00 34px calc(100% - 34px), #8a642b3d), linear-gradient(#8a642b1f, #8a642b00 16px); }
+@media (forced-colors: active) { .tally svg { stroke: CanvasText; } }
+dt { white-space: nowrap; }
+.tally-note { white-space: nowrap; }
+/* 档案柜不够宽时，照片放到文字上面 */
+@media (max-width: 1180px) { .reader .sheet { display: block; padding: 34px 36px; } .reader .side { width: 190px; margin: 22px auto; } .reader .notes { margin-top: 26px; } }
+@media (max-width: 400px) { .tally-note { white-space: normal; } }

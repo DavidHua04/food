@@ -3,6 +3,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { $, base, cities, homes, esc, still, sorted, art, sheet, hashParts, say, t } from './shared.js';
 import { cup, dates, drawn, routes, stain, stamps } from './travel.js';
 import { label } from './labels.js';
+import { holes } from './visits.js';
 import { mapStyle } from './mapstyle.js';
 
 ml.setWorkerUrl(workerUrl);
@@ -81,8 +82,8 @@ function drawPins(force) {
   for (const g of gs) {
     const tilt = [-5, 4, -2, 6][pins.indexOf(g[0]) % 4] + 'deg';
     const el = g.length === 1
-      ? pin(`<span>${art(g[0])}</span>`, g[0].name, g[0].at, 'pin', () => go(city, g[0].id))
-      : pin(`<span>${art(g[0])}</span><b class="count">${g.length}</b>`, say(t.stack, g.length) + g.map(p => p.name).join(t.list), g[0].at, 'pin stack', () => {
+      ? pin(`<span>${art(g[0])}${holes(g[0].visits)}</span>`, g[0].name, g[0].at, 'pin', () => go(city, g[0].id))
+      : pin(`<span>${art(g[0])}${holes(g[0].visits)}</span><b class="count">${g.length}</b>`, say(t.stack, g.length) + g.map(p => p.name).join(t.list), g[0].at, 'pin stack', () => {
         const cam = map.cameraForBounds(bounds(g.map(p => p.at)), { padding: phone() ? 80 : 160, maxZoom: 18 });
         // 至少放大一级，否则点了没有反应
         map.easeTo({ center: cam.center, zoom: Math.max(cam.zoom, Math.min(18, map.getZoom() + 1)), duration: still ? 0 : 700 });

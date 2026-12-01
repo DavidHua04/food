@@ -17,6 +17,9 @@ const cases = defineCollection({
     place: z.string().regex(/^ChIJ[\w-]{23}$/, 'place 用 scripts/map-link.mjs 取得').optional(),
     link: z.url({ protocol: /^https$/ }).optional(),
     date: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, '日期写成 "2026-02" 这样').optional(),
+    // 吃过几次，到店和外带合计。记不清写 { at_least: 12 }。没写就不显示
+    visits: z.union([z.number().int().min(1), z.object({ at_least: z.number().int().min(1) }).strict()])
+      .transform(v => typeof v === 'number' ? { n: v, more: false } : { n: v.at_least, more: true }).optional(),
     dishes: z.array(both.extend({ price: z.union([z.string().min(1), z.number()]).transform(String) }).strict()).min(1),
     photos: z.object({
       label: both.optional(),
