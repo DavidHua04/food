@@ -221,7 +221,8 @@ dt { white-space: nowrap; }
 @media (max-width: 1180px) { .reader .sheet { display: block; padding: 34px 36px; } .reader .side { width: 190px; margin: 22px auto; } .reader .notes { margin-top: 26px; } }
 @media (max-width: 400px) { .tally-note { white-space: normal; } }
 /* 线索：地图上的铅笔圈和纸条 */
-.lead { position: relative; width: 56px; height: 56px; padding: 0; border: 0; background: none; pointer-events: none; }
+/* 不要给 .lead 设 position：会盖过地图库的 absolute，标记就会一个挨一个排开 */
+.lead { width: 56px; height: 56px; padding: 0; border: 0; background: none; pointer-events: none; }
 .lead svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #4c524f; stroke-width: 2.2; stroke-linecap: round; opacity: .75; transform: rotate(var(--r)); }
 /* 纸条：右边是撕下来的毛边，左上角一小段胶带 */
 .lead .slip { pointer-events: auto; cursor: pointer; position: absolute; left: 44px; bottom: 44px; display: block; padding: 3px 13px 4px 10px; color: var(--ink); font: 15px/1.5 var(--kai); filter: drop-shadow(1px 2px 1.5px #0006); transform: rotate(-4deg); }

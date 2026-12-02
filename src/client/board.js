@@ -7,7 +7,7 @@ import { holes } from './visits.js';
 import { mapStyle } from './mapstyle.js';
 
 ml.setWorkerUrl(workerUrl);
-let map, pins = [], markers = [], clues = [], city = null, active = null, settled = false, exitZoom = 0, trip = 0;
+let map, pins = [], markers = [], clues = [], city = null, active = null, settled = false, exitZoom = 0, enterZoom = 0, trip = 0;
 const names = Object.keys(cities);
 const inCity = n => sorted.filter(c => c.city === n);
 const leadsIn = n => leads.filter(c => c.city === n);
@@ -109,11 +109,12 @@ function drawPins(force) {
 }
 const mark = () => [...markers, ...clues].forEach(m => { const el = m.getElement(); if (el.dataset.ids) el.setAttribute('aria-pressed', el.dataset.ids.split(' ').includes(active)); });
 
+// 还在转的滚轮会把飞行打断在半路，所以落地时一律跳到终点再继续
 function fly(cam, done, instant) {
   const me = ++trip;
   map.stop();
-  const finish = () => { if (me === trip) done(); };
-  if (still || instant) { map.jumpTo(cam); return finish(); }
+  const finish = () => { if (me !== trip) return; map.jumpTo(cam); done(); };
+  if (still || instant) return finish();
   map.once('moveend', finish);
   map.flyTo({ ...cam, duration: 2200 });
 }
@@ -134,6 +135,10 @@ function showWorld(instant, resized) {
     spots.forEach(card);
     homes.filter(h => !h.to).forEach(h => trace(cup, h, 'cup'));
     travel(still || resized);
+    // 世界地图不再往外缩，免得没停下的滚轮把它缩成一小块
+    map.setMinZoom(map.getZoom() - .3);
+    enterZoom = map.getZoom() + 2;
+    settled = true;
   }, instant);
 }
 function trace(svg, h, cls) {
@@ -229,7 +234,15 @@ try {
   map.addSource('route', { type: 'geojson', data: empty });
   map.addLayer({ id: 'route', type: 'line', source: 'route', paint: { 'line-color': ['get', 'color'], 'line-width': 2.6, 'line-dasharray': [3.2, 1.8] } });
   map.addLayer({ id: 'thread', type: 'line', source: 'thread', paint: { 'line-color': '#b4232a', 'line-width': 2.5 } });
-  map.on('zoomend', () => { if (city && settled && map.getZoom() < exitZoom) go(''); });
+  map.on('zoomend', () => {
+    if (!settled) return;
+    if (city) { if (map.getZoom() < exitZoom) go(''); return; }
+    // 世界地图上对着一座城市放大，就进入那座城市
+    if (map.getZoom() < enterZoom) return;
+    const { clientWidth: w, clientHeight: h } = map.getContainer(), mid = [w / 2, h / 2];
+    const near = names.map(n => [n, map.project(middle(n))]).map(([n, p]) => [n, Math.hypot(p.x - mid[0], p.y - mid[1])]).filter(([, d]) => d < Math.min(w, h) / 2).sort((a, b) => a[1] - b[1])[0];
+    if (near) go(near[0]);
+  });
   // 只认宽度变化：手机地址栏收起只改高度，不该打断正在看的位置
   let width = map.getContainer().clientWidth;
   map.on('resize', () => {
