@@ -10,6 +10,7 @@ const t = text[lang];
 <form class="tools" id="tools">
 <label class="finder">{t.find}<input id="q" type="search" placeholder={t.findHint}></label>
 <label>{t.city}<select id="city"><option value="">{t.all}</option></select></label>
+<label>{t.kind}<select id="kind"><option value="">{t.everything}</option><option value="cases">{t.onlyCases}</option><option value="leads">{t.onlyLeads}</option></select></label>
 </form>
 <main class="split"><ol class="drawer" id="drawer"></ol><section class="reader" id="reader" aria-label={t.panel}></section></main>
 </div>

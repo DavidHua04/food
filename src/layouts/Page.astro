@@ -1,17 +1,17 @@
 ---
 import { cities } from '../cities';
 import { homes } from '../homes';
-import { loadCases, type Lang } from '../lib/cases';
+import { loadCases, loadLeads, type Lang } from '../lib/cases';
 import { root, text } from '../lib/text';
 import '../styles/style.css';
 import '../styles/layout.css';
 interface Props { lang: Lang; title: string; path?: string; bodyClass?: string }
 const { lang, title, path = '', bodyClass } = Astro.props;
 const t = text[lang];
-const cases = await loadCases(lang);
+const cases = await loadCases(lang), leads = await loadLeads(lang);
 const names = Object.fromEntries(Object.entries(cities).map(([k, c]) => [k, { name: c.name[lang], range: c.range }]));
 // < 要转义，笔记里写 </script> 也不会截断页面
-const data = JSON.stringify({ lang, t, base: root(lang), cities: names, homes: homes.map(h => ({ ...h, label: h.name[lang] })), cases }).replaceAll('<', String.fromCharCode(92) + 'u003c');
+const data = JSON.stringify({ lang, t, base: root(lang), cities: names, leads, homes: homes.map(h => ({ ...h, label: h.name[lang] })), cases }).replaceAll('<', String.fromCharCode(92) + 'u003c');
 const url = (l: Lang) => new URL(root(l) + path, Astro.site).href;
 ---
 <!doctype html>

@@ -220,3 +220,43 @@ dt { white-space: nowrap; }
 /* 档案柜不够宽时，照片放到文字上面 */
 @media (max-width: 1180px) { .reader .sheet { display: block; padding: 34px 36px; } .reader .side { width: 190px; margin: 22px auto; } .reader .notes { margin-top: 26px; } }
 @media (max-width: 400px) { .tally-note { white-space: normal; } }
+/* 线索：地图上的铅笔圈和纸条 */
+.lead { position: relative; width: 56px; height: 56px; padding: 0; border: 0; background: none; pointer-events: none; }
+.lead svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #4c524f; stroke-width: 2.2; stroke-linecap: round; opacity: .75; transform: rotate(var(--r)); }
+/* 纸条：右边是撕下来的毛边，左上角一小段胶带 */
+.lead .slip { pointer-events: auto; cursor: pointer; position: absolute; left: 44px; bottom: 44px; display: block; padding: 3px 13px 4px 10px; color: var(--ink); font: 15px/1.5 var(--kai); filter: drop-shadow(1px 2px 1.5px #0006); transform: rotate(-4deg); }
+.lead .slip::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #f4f1e4; clip-path: polygon(0 1px, calc(100% - 3px) 0, 100% 16%, calc(100% - 4px) 31%, calc(100% - 1px) 47%, calc(100% - 5px) 63%, calc(100% - 1px) 80%, calc(100% - 3px) 100%, 1px 100%); }
+.lead .slip::before { content: ""; position: absolute; z-index: 1; left: -9px; top: -5px; width: 24px; height: 10px; background: #ece4c6b8; box-shadow: 0 0 0 1px #d8cfa866; transform: rotate(-38deg); }
+.lead .slip b { display: block; max-width: 10em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+.lead:hover .slip { transform: none; }
+.lead[aria-pressed=true] svg { stroke: var(--carbon); stroke-width: 3; opacity: 1; }
+.lead[aria-pressed=true] .slip { color: var(--carbon); } .lead[aria-pressed=true] .slip b { text-decoration: underline 2px; text-underline-offset: 3px; }
+.lead:focus-visible { outline: none; } .lead:focus-visible .slip { outline: 3px solid var(--carbon); }
+html:lang(en) .lead .slip { font-size: 13px; }
+.far .lead { width: 28px; height: 28px; pointer-events: auto; cursor: pointer; }
+.far .lead svg { stroke-width: 3.4; }
+.far .lead .slip { display: none; left: 22px; bottom: 22px; }
+.far .lead:is(:hover, :focus-visible, [aria-pressed=true]) .slip { display: block; }
+.far .maplibregl-marker:has(> .lead:is(:hover, :focus-visible, [aria-pressed=true])) { z-index: 2; }
+/* 线索卡：白色横线索引卡，顶上一条红线 */
+.sheet.lead-card { display: block; border-top: 4px solid #d98a86; }
+.ruled { margin-top: 16px; background: repeating-linear-gradient(transparent 0 31px, #b9cbe0 31px 32px); }
+.ruled > *, .ruled dt, .ruled dd { margin: 0; line-height: 32px; }
+.ruled .say { font-size: 20px; }
+.ruled h3 { margin: 32px 0 0; line-height: 32px; }
+.lead-card h2 { color: var(--ink); border-bottom-color: #d98a86; }
+.index { margin: 0 0 16px; }
+.folder:has(+ .index) { margin-bottom: 22px; }
+/* 索引卡：图书馆目录卡，顶上红线，底部一个穿杆的圆孔 */
+.index > button, .sheet.lead-card { position: relative; }
+.index > button::after, .sheet.lead-card::after { content: ""; position: absolute; left: calc(50% - 7px); bottom: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--hole, var(--cabinet-deep)); box-shadow: inset 1px 1px 2px #0007; }
+.index b { padding-bottom: 4px; margin-bottom: 2px; border-bottom: 1px solid #b9cbe0; }
+.sheet.lead-card { --hole: var(--manila); padding-bottom: 56px; } :is(.reader, .inside) .sheet.lead-card { --hole: var(--manila-edge); }
+.index > button { display: grid; gap: 2px; width: 100%; padding: 12px 22px 30px; border: 0; border-radius: 3px; border-top: 4px solid #d98a86; background: var(--paper); text-align: left; color: inherit; font: inherit; cursor: pointer; box-shadow: 0 2px 4px #1d2f2988; transform: rotate(var(--r)); transition: transform .2s; }
+.index > button:hover, .index.open > button { transform: none; }
+.index.open > button { box-shadow: 0 0 0 3px var(--carbon); }
+.index > button:focus-visible { outline-color: var(--carbon); outline-offset: -3px; }
+.index b { font: 700 19px/1.4 var(--song); } .index span { color: #5a665f; font-size: 16px; }
+.index .inside { margin-top: 10px; }
+.drawer > li:last-child { margin-bottom: 0; }
+@media (max-width: 640px) { .lead { width: 44px; height: 44px; } .lead .slip { left: 34px; bottom: 34px; font-size: 14px; } .lead .slip b { max-width: 8em; } }

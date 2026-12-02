@@ -37,6 +37,10 @@ photos:
 
 英文更新好以后运行 `npm run stamp -- <id>`。以后中文改了而英文没跟上，构建会报错。
 
+## 加一条线索
+
+想去还没去的店用 `/add-lead`，写在 `src/leads/`，格式见那里的 README。地图上是铅笔圈，档案柜里是索引卡。去过之后用 `/add-meal` 立案，线索文件随之删掉；忘了删，构建会报错。
+
 ## 命令
 
 - `npm run dev`：边写边看，http://localhost:4321/food/ 和 http://localhost:4321/food/zh/

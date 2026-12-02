@@ -5,6 +5,8 @@ import { markProblems } from './marks.mjs';
 import { fingerprint } from './source.mjs';
 
 export type Lang = 'zh' | 'en';
+type Spot = { name: Record<Lang, string>; place?: string; link?: string };
+const mapUrl = (d: Spot, lang: Lang) => d.place ? 'https://www.google.com/maps/search/?' + new URLSearchParams({ api: '1', query: d.name[lang], query_place_id: d.place, ...(lang === 'en' && { hl: 'en' }) }) : d.link;
 const texts = import.meta.glob('../cases/*/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const read = (dir: string, lang: Lang) => texts[`../cases/${dir}/${lang}.md`]?.replace(/\r\n/g, '\n').trim() || undefined;
 
@@ -24,9 +26,8 @@ export async function loadCases(lang: Lang) {
       const [full, thumb] = await Promise.all([1600, 640].map(n => getImage({ src, width: w(n), format: 'webp' })));
       return { src: full.src, thumb: thumb.src, note: note?.[lang] };
     }));
-    const google = d.place && 'https://www.google.com/maps/search/?' + new URLSearchParams({ api: '1', query: d.name[lang], query_place_id: d.place, ...(lang === 'en' && { hl: 'en' }) });
     return {
-      id: m[1], name: d.name[lang], city: d.city, area: d.area[lang], at: toWgs(d.at, d.coords), map: google || d.link, date: d.date, visits: d.visits,
+      id: m[1], name: d.name[lang], city: d.city, area: d.area[lang], at: toWgs(d.at, d.coords), map: mapUrl(d, lang), date: d.date, visits: d.visits,
       dishes: d.dishes.map(x => ({ name: x[lang], price: x.price })), text: read(dir, lang),
       photos: files.length ? { label: d.photos?.label?.[lang], files } : undefined, sample: d.sample,
     };
@@ -34,4 +35,14 @@ export async function loadCases(lang: Lang) {
   const ids = list.map(c => c.id), twice = ids.find((x, i) => ids.indexOf(x) !== i);
   if (twice) throw new Error(`有两家店的 id 都是 ${twice}`);
   return list;
+}
+
+export async function loadLeads(lang: Lang) {
+  const [entries, cases] = await Promise.all([getCollection('leads'), getCollection('cases')]);
+  return entries.sort((a, b) => a.id.localeCompare(b.id, 'en')).map(({ id, data: d }) => {
+    if (!/^[a-z0-9-]+$/.test(id)) throw new Error(`src/leads/${id}.yaml 的文件名要写成 english-id.yaml`);
+    const done = cases.find(c => c.id.slice(4) === id || (d.place && c.data.place === d.place));
+    if (done) throw new Error(`src/leads/${id}.yaml 已经立案（${done.id}），把线索删掉`);
+    return { id, lead: true, name: d.name[lang], city: d.city, area: d.area[lang], at: toWgs(d.at, d.coords), map: mapUrl(d, lang), why: d.why?.[lang] };
+  });
 }

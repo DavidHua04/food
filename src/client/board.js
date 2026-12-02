@@ -1,15 +1,17 @@
 import * as ml from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-import { $, base, cities, homes, esc, still, sorted, art, sheet, hashParts, say, t } from './shared.js';
+import { $, base, cities, homes, leads, esc, still, sorted, art, paper, hashParts, say, t } from './shared.js';
 import { cup, dates, drawn, routes, stain, stamps } from './travel.js';
 import { label } from './labels.js';
 import { holes } from './visits.js';
 import { mapStyle } from './mapstyle.js';
 
 ml.setWorkerUrl(workerUrl);
-let map, pins = [], markers = [], city = null, active = null, settled = false, exitZoom = 0, trip = 0;
+let map, pins = [], markers = [], clues = [], city = null, active = null, settled = false, exitZoom = 0, trip = 0;
 const names = Object.keys(cities);
 const inCity = n => sorted.filter(c => c.city === n);
+const leadsIn = n => leads.filter(c => c.city === n);
+const everything = [...sorted, ...leads];
 const middle = n => { const [a, b] = cities[n].range; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
 // 世界地图上的点：住过的地方，加上没住过但写过店的城市
 const spots = [...homes, ...names.filter(n => !homes.some(h => h.city === n)).map(n => ({ id: n, label: cities[n].name, at: middle(n), city: n, card: 'down' }))];
@@ -56,7 +58,18 @@ function pin(html, label, at, cls, onclick) {
   return el;
 }
 const wipe = () => { markers.forEach(m => m.remove()); markers = []; };
-const clear = () => { wipe(); pins = []; };
+const clear = () => { wipe(); pins = []; clues.forEach(m => m.remove()); clues = []; };
+
+// 线索：地图上用铅笔随手圈出来，旁边夹一张写着店名的纸条
+const RING = ['M31 6C14 5 4 17 6 31s14 23 29 22 21-12 20-26S42 4 25 7', 'M29 5C13 7 3 19 7 33s17 21 31 19 19-15 17-28S41 6 24 9'];
+function clue(c, i) {
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = 'lead'; el.dataset.ids = c.id;
+  el.innerHTML = `<svg viewBox="0 0 60 60" aria-hidden="true" style="--r:${[8, -14, 22, -4][i % 4]}deg"><path d="${RING[i % 2]}"/></svg><span class="slip"><b>${esc(c.name)}</b></span>`;
+  el.setAttribute('aria-label', say(t.leadTitle, c.name));
+  el.onclick = () => go(city, c.id);
+  clues.push(new ml.Marker({ element: el }).setLngLat(c.at).addTo(map));
+}
 
 // 屏幕上挨得太近的餐厅叠成一沓。放到最大还分不开就各自显示。
 let shown = '';
@@ -94,7 +107,7 @@ function drawPins(force) {
   }
   mark();
 }
-const mark = () => markers.forEach(m => { const el = m.getElement(); if (el.dataset.ids) el.setAttribute('aria-pressed', el.dataset.ids.split(' ').includes(active)); });
+const mark = () => [...markers, ...clues].forEach(m => { const el = m.getElement(); if (el.dataset.ids) el.setAttribute('aria-pressed', el.dataset.ids.split(' ').includes(active)); });
 
 function fly(cam, done, instant) {
   const me = ++trip;
@@ -129,7 +142,7 @@ function trace(svg, h, cls) {
   markers.push(new ml.Marker({ element: el }).setLngLat(pacific(h.at)).addTo(map));
 }
 function card(s) {
-  const count = s.city && say(t.cases, inCity(s.city).length), up = s.card === 'up', el = document.createElement(s.city ? 'button' : 'div');
+  const count = s.city && [inCity(s.city).length && say(t.cases, inCity(s.city).length), leadsIn(s.city).length && say(t.leads, leadsIn(s.city).length)].filter(Boolean).join(t.sep), up = s.card === 'up', el = document.createElement(s.city ? 'button' : 'div');
   const look = label(s.id);
   el.className = `citypin${s.city ? '' : ' quiet'}${s.to ? ' old' : ''}`;
   el.style.setProperty('--edge', look.color);
@@ -156,13 +169,14 @@ function travel(now) {
 function showCity(n, instant) {
   city = n; settled = false;
   clear(); free(); put('thread', []); put('route', []); put('mask', []);
-  const here = inCity(n), c = here.find(x => x.id === active);
-  const cam = map.cameraForBounds(here.length ? bounds(here.map(x => x.at)) : cities[n].range, { padding: phone() ? 80 : 160, maxZoom: 14 });
+  const here = inCity(n), all = [...here, ...leadsIn(n)], c = all.find(x => x.id === active);
+  const cam = map.cameraForBounds(all.length ? bounds(all.map(x => x.at)) : cities[n].range, { padding: phone() ? 80 : 160, maxZoom: 14 });
   fly(c ? { center: c.at, zoom: 14.5 } : { center: cam.center, zoom: cam.zoom }, () => {
     map.jumpTo({ center: map.getCenter().wrap() });
     put('mask', mask(n)); put('thread', line(here.map(x => x.at)));
     pins = here;
     limit();
+    leadsIn(n).forEach(clue);
     drawPins(true);
     settled = true;
     focusCase();
@@ -172,21 +186,21 @@ function showCity(n, instant) {
 // 打开卷宗时，让图钉留在没被卷宗遮住的那一侧
 function focusCase() {
   mark();
-  const c = sorted.find(x => x.id === active);
+  const c = everything.find(x => x.id === active);
   if (c) map.easeTo({ center: c.at, zoom: Math.max(map.getZoom(), 14.5), offset: phone() ? [0, -innerHeight * .22] : [-250, 0], duration: still ? 0 : 700 });
 }
 
 function showPanel(c) {
   $('#panel').hidden = !c;
   if (!c) return;
-  $('#panel').innerHTML = `<button type="button" class="close" aria-label="${t.close}">×</button>${sheet(c, `<p><a href="${base}files/#${c.id}">${t.inFiles}</a></p>`)}`;
+  $('#panel').innerHTML = `<button type="button" class="close" aria-label="${t.close}">×</button>${paper(c, `<p><a href="${base}files/#${c.id}">${t.inFiles}</a></p>`)}`;
   $('#panel').scrollTop = 0;
   $('.close').onclick = () => go(c.city);
 }
 
 function route(first) {
   const [n, id] = hashParts(), next = cities[n] ? n : null;
-  const c = next && sorted.find(x => x.id === id && x.city === next);
+  const c = next && everything.find(x => x.id === id && x.city === next);
   active = c ? c.id : null;
   $('#back').hidden = $('#where').hidden = !next;
   $('#where').textContent = next ? say(t.precinct, cities[next].name) : '';
@@ -223,6 +237,9 @@ try {
     width = now;
     if (city) { if (settled) limit(); } else if (changed) showWorld(true, true);
   });
-  map.on('zoom', () => { if (city && settled) drawPins(); });
+  // 离得远时线索只画小圈，放大到街区才写出店名
+  const far = () => document.body.classList.toggle('far', map.getZoom() < 14);
+  map.on('zoom', () => { far(); if (city && settled) drawPins(); });
+  far();
   route(true);
 } catch (e) { console.error(e); $('#maperr').hidden = false; }

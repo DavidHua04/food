@@ -29,4 +29,18 @@ const cases = defineCollection({
     sample: z.boolean().default(false),
   }).strict().refine(d => !(d.place && d.link), 'place 和 link 只填一个'),
 });
-export const collections = { cases };
+// 线索：想去还没去的店。去过之后用 /add-meal 立案，这个文件就删掉。
+const leads = defineCollection({
+  loader: glob({ base: './src/leads', pattern: '*.yaml', generateId: ({ entry }) => entry.replace(/\.yaml$/, '') }),
+  schema: z.object({
+    name: both,
+    city: z.string().refine(c => c in cities, '先在 src/cities.ts 里加上这个城市'),
+    area: both,
+    at: z.tuple([z.number().min(-180).max(180), z.number().min(-85).max(85)]),
+    coords: z.enum(['wgs84', 'gcj02', 'bd09']).default('wgs84'),
+    place: z.string().regex(/^ChIJ[\w-]{23}$/, 'place 用 scripts/map-link.mjs 取得').optional(),
+    link: z.url({ protocol: /^https$/ }).optional(),
+    why: both.optional(), // 为什么想去，只写自己说过的
+  }).strict().refine(d => !(d.place && d.link), 'place 和 link 只填一个'),
+});
+export const collections = { cases, leads };
