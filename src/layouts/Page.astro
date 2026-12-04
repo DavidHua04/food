@@ -43,7 +43,7 @@ const url = (l: Lang) => new URL(root(l) + path, Astro.site).href;
       history.replaceState(history.state, '', u.pathname + u.search + u.hash);
     }
     const origin = sessionStorage.getItem('study'), a = document.getElementById('ribbon');
-    if (origin) { a.href = origin + '/study/' + (zh ? 'zh/' : '') + 'desk/#map'; a.hidden = false; }
+    if (origin) { a.href = origin + '/study/' + (zh ? 'zh/' : '') + '#map'; a.hidden = false; }
   })();
 </script>
 <noscript><p>{t.noScript}</p></noscript>

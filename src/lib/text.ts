@@ -25,5 +25,5 @@ export const text = {
 };
 // 英文在 /food/，中文在 /food/zh/
 // 书房（另一个仓库）。本地开发时没有 /study/，直接去线上
-export const study = (lang: 'zh' | 'en') => (import.meta.env.DEV ? 'https://davidhua04.github.io' : '') + '/study/' + (lang === 'zh' ? 'zh/' : '') + 'desk/';
+export const study = (lang: 'zh' | 'en') => (import.meta.env.DEV ? 'https://davidhua04.github.io' : '') + '/study/' + (lang === 'zh' ? 'zh/' : '');
 export const root = (lang: 'zh' | 'en') => import.meta.env.BASE_URL.replace(/\/?$/, '/') + (lang === 'zh' ? 'zh/' : '');
