@@ -2,7 +2,7 @@
 import { cities } from '../cities';
 import { homes } from '../homes';
 import { loadCases, loadLeads, type Lang } from '../lib/cases';
-import { root, text } from '../lib/text';
+import { root, study, text } from '../lib/text';
 import '../styles/style.css';
 import '../styles/layout.css';
 interface Props { lang: Lang; title: string; path?: string; bodyClass?: string }
@@ -28,6 +28,24 @@ const url = (l: Lang) => new URL(root(l) + path, Astro.site).href;
 <body class={bodyClass}>
 <slot />
 {cases.some(c => c.sample) && <p class="sample-note">{t.sample}</p>}
+<p class="desk-note"><a href={study(lang)}>{t.desk} →</a></p>
+<a class="ribbon" id="ribbon" href={study(lang) + '#map'} title={t.studyHint} hidden><span>{t.study}</span></a>
+<script is:inline>
+  // 从书房的地图走进来的（地址带 ?from=study），这一趟浏览都挂着一条书签丝带，拉一下回书房。
+  // 记的是书房所在的网站，路径按当前语言现算，切换中英文也能回到对应的书房。
+  (() => {
+    const u = new URL(location.href), zh = document.documentElement.lang.startsWith('zh');
+    if (u.searchParams.get('from') === 'study') {
+      let origin = location.origin;
+      try { const r = new URL(document.referrer); if (r.pathname.startsWith('/study/') || r.origin !== origin) origin = r.origin; } catch {}
+      sessionStorage.setItem('study', origin);
+      u.searchParams.delete('from');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    }
+    const origin = sessionStorage.getItem('study'), a = document.getElementById('ribbon');
+    if (origin) { a.href = origin + '/study/' + (zh ? 'zh/' : '') + 'desk/#map'; a.hidden = false; }
+  })();
+</script>
 <noscript><p>{t.noScript}</p></noscript>
 <script is:inline type="application/json" id="data" set:html={data}></script>
 </body>

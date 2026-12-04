@@ -261,3 +261,17 @@ html:lang(en) .lead .slip { font-size: 13px; }
 .index .inside { margin-top: 10px; }
 .drawer > li:last-child { margin-bottom: 0; }
 @media (max-width: 640px) { .lead { width: 44px; height: 44px; } .lead .slip { left: 34px; bottom: 34px; font-size: 14px; } .lead .slip b { max-width: 8em; } }
+
+/* 从书房来的才有：一条红丝带书签，压在左上角的标题牌底下，指上去往下滑一点 */
+.ribbon { position: fixed; z-index: 3; left: 8px; top: -16px; width: 26px; height: 160px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px; box-sizing: border-box; background: linear-gradient(90deg, #7e161b, #b4232a 40%, #c43a3a 55%, #931c21); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 12px), 0 100%); color: #f5dcd6; text-decoration: none; transition: transform .25s ease; }
+.ribbon span { writing-mode: vertical-rl; font: 700 14px/1 var(--song); letter-spacing: .2em; }
+html:lang(en) .ribbon span { font: 700 12px/1 var(--song); letter-spacing: .12em; }
+.ribbon:hover, .ribbon:focus-visible { transform: translateY(12px); outline: none; }
+.ribbon:focus-visible { box-shadow: inset 0 0 0 2px #f5dcd6; }
+.ribbon[hidden] { display: none; }
+/* 所有人都看得到：页面最底下一行小字，通往书房 */
+.desk-note { margin: 0; padding: 0 32px 28px; text-align: center; font: 17px/1.6 var(--kai); }
+.desk-note a { color: var(--pale); text-decoration-color: #dfe9e066; text-underline-offset: 4px; }
+.board .desk-note { position: fixed; z-index: 4; right: 0; bottom: 0; padding: 1px 10px; background: #f1f2ecd9; font: 12px/1.7 sans-serif; }
+.board .desk-note a { color: var(--ink); }
+@media (max-width: 640px) { .board .desk-note { display: none; } .ribbon { left: 4px; } }
