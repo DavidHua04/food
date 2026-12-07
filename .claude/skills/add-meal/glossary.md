@@ -57,5 +57,19 @@
 | 牛胸口油 | beef brisket fat |
 | 奶香 | milky aroma |
 | 油烟 | cooking fumes |
+| 无功无过 | neither good nor bad |
+| 鲜（味道） | fresh and savoury |
+| 凤爪 | chicken feet |
+| 鲜竹卷 | bean curd rolls（第一次出现时解释：tofu skin wrapped around a filling） |
+| 美极 | Maggi（第一次出现时解释：Maggi seasoning sauce） |
+| 猪手 | pork trotters |
+| 牛百叶 | beef tripe |
+| 魔芋结 | konjac knots（第一次出现时解释） |
+| 肠粉 | rice noodle rolls（第一次出现时解释：steamed sheets of rice noodle, rolled up） |
+| 陈村粉 | Chencun rice noodles（第一次出现时解释） |
+| XO酱 | XO sauce（第一次出现时解释：seafood sauce made with dried scallops and shrimp） |
+| 胶质 | gelatinous |
+| 枸杞 | goji berries |
+| 厕所 | washroom |
 
 拼写用加拿大英语（flavour, colour, centre）。
