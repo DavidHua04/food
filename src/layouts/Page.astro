@@ -28,7 +28,6 @@ const url = (l: Lang) => new URL(root(l) + path, Astro.site).href;
 <body class={bodyClass}>
 <slot />
 {cases.some(c => c.sample) && <p class="sample-note">{t.sample}</p>}
-<p class="desk-note"><a href={study(lang)}>{t.desk} →</a></p>
 <a class="ribbon" id="ribbon" href={study(lang) + '#map'} title={t.studyHint} hidden><span>{t.study}</span></a>
 <script is:inline>
   // 从书房的地图走进来的（地址带 ?from=study），这一趟浏览都挂着一条书签丝带，拉一下回书房。

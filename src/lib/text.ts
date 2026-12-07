@@ -9,7 +9,7 @@ export const text = {
     cases: ['{} 宗案件', '{} 宗案件'], leads: ['{} 条线索', '{} 条线索'], leadTitle: '待查线索：{}', why: '线报', kind: '卷宗类别', everything: '全部', onlyCases: '已立案', onlyLeads: '待查线索', stack: '{} 家店：', photos: '现场照片', count: ['{} 张', '{} 张'], alt: '{}的照片，第 {} 张',
     spread: '摊在桌上', putBack: '封回证物袋', prev: '上一张', next: '下一张', lost: '这张照片没有加载出来。', zoomIn: '放大', zoomOut: '缩小', full: '全屏', exitFull: '退出全屏',
     arrive: '入', leave: '离', now: '至今', here: '侦探在此',
-    study: '书房', studyHint: '回到书房', desk: '这本卷宗原本摊在一张书桌上',
+    study: '书房', studyHint: '回到书房',
   },
   en: {
     site: 'The Food Files', files: 'Case Files', board: 'Evidence board', desc: 'Restaurants visited and dishes eaten.', sep: ', ', list: ', ',
@@ -20,7 +20,7 @@ export const text = {
     cases: ['{} case', '{} cases'], leads: ['{} lead', '{} leads'], leadTitle: 'Lead: {}', why: 'The tip', kind: 'Type', everything: 'Everything', onlyCases: 'Cases', onlyLeads: 'Leads', stack: '{} restaurants: ', photos: 'Scene photos', count: ['{} photo', '{} photos'], alt: '{}, photo {}',
     spread: 'Lay it all out', putBack: 'Seal the envelope', prev: 'Previous', next: 'Next', lost: 'This photo did not load.', zoomIn: 'Zoom in', zoomOut: 'Zoom out', full: 'Full screen', exitFull: 'Exit full screen',
     arrive: 'IN', leave: 'OUT', now: 'present', here: 'Detective is here',
-    study: 'Study', studyHint: 'Back to the study', desk: 'These files once lay open on a desk',
+    study: 'Study', studyHint: 'Back to the study',
   },
 };
 // 英文在 /food/，中文在 /food/zh/

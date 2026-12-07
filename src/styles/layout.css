@@ -23,12 +23,21 @@ span.chip { cursor: default; }
 .citypin > span { display: block; background: var(--paper); padding: 14px 18px 10px; transform: rotate(-2deg); box-shadow: 2px 4px 7px #0006; font: 16px/1.4 var(--fang); white-space: nowrap; }
 .citypin b { display: block; font: 700 24px/1.3 var(--song); }
 .citypin:hover > span { transform: none; }
-#panel { position: fixed; z-index: 5; right: 20px; top: 84px; bottom: 20px; width: 500px; background: var(--manila); padding: 14px; box-shadow: 2px 5px 18px #0007; overflow: auto; overscroll-behavior: contain; }
-#panel .sheet { display: block; padding: 34px 32px; }
+/* 地图上的卷宗：一只摊开的牛皮纸文件夹。左上角露出标签，纸页一沓夹在里面，右上角压着一枚火漆，按下去就封起来 */
+#panel { position: fixed; z-index: 5; right: 22px; top: 76px; bottom: 20px; width: 500px; display: flex; flex-direction: column; filter: drop-shadow(1px 3px 2px #0004) drop-shadow(3px 8px 14px #0005); }
+.ftab { align-self: flex-start; margin: 0 0 -1px 18px; padding: 5px 30px 3px 26px; background: linear-gradient(#e2c07d, var(--manila)); clip-path: polygon(12px 0, calc(100% - 14px) 0, 100% 100%, 0 100%); font: 700 16px/1.5 var(--song); letter-spacing: .3em; color: #6e5426; }
+html:lang(en) .ftab { letter-spacing: .06em; font-size: 15px; }
+.leaf { position: relative; z-index: 0; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 18px 22px 22px 16px; border-radius: 3px 10px 10px 10px; background: radial-gradient(120% 60% at 100% 100%, #c79f58, #c79f5800 60%), var(--manila); box-shadow: inset 0 1px 0 #ecd197, inset 6px 0 6px -4px #8a642b55; scrollbar-width: thin; scrollbar-color: var(--manila-edge) transparent; }
+#panel .sheet { display: block; padding: 34px 32px; box-shadow: 0 1px 2px #6e542633; }
+/* 底下再垫一页，歪一点，像一沓 */
+#panel .sheet::before { content: ""; position: absolute; z-index: -1; inset: 4px -3px -5px 5px; background: #e4e1d3; box-shadow: 0 1px 2px #6e542644, 3px 4px 0 -1px #d8d4c2; transform: rotate(1.1deg); }
 #panel .sheet h2 { font-size: 24px; padding-inline: 24px; }
 #panel .side { display: flex; align-items: center; justify-content: center; margin: 22px 0; }
 #panel .photo { width: 180px; }
-.close { position: sticky; z-index: 2; float: right; top: 0; width: 44px; height: 44px; margin-bottom: -44px; border: 0; background: var(--manila); color: inherit; font-size: 24px; cursor: pointer; }
+.close { position: absolute; z-index: 2; right: -12px; top: 22px; width: 54px; height: 54px; padding: 0; border: 0; background: var(--wax) center / contain no-repeat; color: #f5dcd6; font: 700 26px/1 var(--song); cursor: pointer; transform: rotate(-9deg); filter: drop-shadow(1px 2px 1.5px #0006); transition: transform .2s; }
+.close:hover { transform: rotate(-9deg) scale(1.08); } .close:active { transform: rotate(-9deg) scale(.94); }
+.close:focus-visible { outline-offset: 0; border-radius: 50%; }
+@media (forced-colors: active) { .close { background: ButtonFace; color: ButtonText; border: 2px solid ButtonText; border-radius: 50%; } }
 #maperr { position: fixed; inset: 0; margin: 0; display: grid; place-items: center; padding: 30px; background: var(--paper); z-index: 3; }
 #maperr[hidden] { display: none; }
 
@@ -56,7 +65,8 @@ span.chip { cursor: default; }
   .bar { left: 10px; right: 10px; top: 10px; gap: 8px; flex-wrap: wrap; }
   .bar h1 { order: -2; } .bar .chip:last-child { order: -1; } .chip { padding: 9px 12px; }
   .pin { width: 58px; } .citypin > span { padding: 10px 12px 7px; } .citypin b { font-size: 20px; }
-  #panel { left: 0; right: 0; width: auto; top: auto; bottom: 22px; height: 52dvh; padding: 8px; }
+  #panel { left: 6px; right: 6px; width: auto; top: auto; bottom: 24px; height: 52dvh; } .leaf { padding: 10px 10px 14px 8px; }
+  .close { right: -4px; top: 14px; width: 48px; height: 48px; font-size: 24px; }
   #panel .sheet { padding: 24px 20px; } #panel .photo { width: 130px; }
   .room { padding: 16px 16px 40px; } .tools label:not(:first-child) { flex: 1 1 40%; }
   .tab { margin-left: calc(var(--n) * 9%); } .drawer { padding: 18px 8px 0; } .front { padding-inline: 16px; }
@@ -155,7 +165,9 @@ html:lang(en) .stamps em { font-size: 13px; max-width: 9ch; }
 /* 标题：撕边牛皮纸和火漆 */
 .board h1, .room h1 { border: 0; box-shadow: none; background: none; }
 .board h1 a { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 24px; min-height: 64px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 64' preserveAspectRatio='none'%3E%3Cpath d='M2 7 14 3l18 3 24-4 30 4 34-3 28 3 40-4 34 4 30-2 24 3 20-2v50l-16 3-26-3-30 4-32-3-40 3-28-3-34 4-30-4-26 3-22-3-10 2-1-14 2-13-2-12z' fill='%23d8b26a' stroke='%2393703a' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100%; filter: drop-shadow(1px 3px 3px #0005); }
-.seal { flex: none; width: 46px; height: 46px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M22 2c6-2 9 3 14 4s9 5 8 11 4 9 1 14-7 4-9 9-8 5-13 4-9 1-13-4-2-8-6-12-1-10 2-14 3-8 8-9 4-2 8-3z' fill='%23b4232a'/%3E%3Ccircle cx='24' cy='24' r='14.5' fill='none' stroke='%237d151b' stroke-width='2.2'/%3E%3Cpath d='M9 17c2-5 6-8 10-9' fill='none' stroke='%23d8605f' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"); color: #f5dcd6; font: 700 18px/46px var(--song); letter-spacing: 0; text-align: center; transform: rotate(-9deg); }
+/* 火漆：标题旁的印章和卷宗上“合上”的那一枚共用 */
+:root { --wax: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M22 2c6-2 9 3 14 4s9 5 8 11 4 9 1 14-7 4-9 9-8 5-13 4-9 1-13-4-2-8-6-12-1-10 2-14 3-8 8-9 4-2 8-3z' fill='%23b4232a'/%3E%3Ccircle cx='24' cy='24' r='14.5' fill='none' stroke='%237d151b' stroke-width='2.2'/%3E%3Cpath d='M9 17c2-5 6-8 10-9' fill='none' stroke='%23d8605f' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.seal { flex: none; width: 46px; height: 46px; background: var(--wax); color: #f5dcd6; font: 700 18px/46px var(--song); letter-spacing: 0; text-align: center; transform: rotate(-9deg); }
 /* 档案柜：铁皮抽屉。页面标题是抽屉上的标签框 */
 .to-files { margin-left: auto; position: relative; display: block; padding: 7px 18px 26px; background: var(--cabinet); border: 2px solid var(--cabinet-deep); box-shadow: inset 0 0 0 4px var(--cabinet), inset 0 0 0 5px #6b8d80, 0 3px 5px #0006; text-decoration: none; transition: transform .2s, box-shadow .2s; }
 .to-files span, .room h1.plate a { display: block; background: var(--paper); border: 3px solid #b6a674; box-shadow: inset 0 1px 2px #0004; }
@@ -269,9 +281,4 @@ html:lang(en) .ribbon span { font: 700 12px/1 var(--song); letter-spacing: .12em
 .ribbon:hover, .ribbon:focus-visible { transform: translateY(12px); outline: none; }
 .ribbon:focus-visible { box-shadow: inset 0 0 0 2px #f5dcd6; }
 .ribbon[hidden] { display: none; }
-/* 所有人都看得到：页面最底下一行小字，通往书房 */
-.desk-note { margin: 0; padding: 0 32px 28px; text-align: center; font: 17px/1.6 var(--kai); }
-.desk-note a { color: var(--pale); text-decoration-color: #dfe9e066; text-underline-offset: 4px; }
-.board .desk-note { position: fixed; z-index: 4; right: 0; bottom: 0; padding: 1px 10px; background: #f1f2ecd9; font: 12px/1.7 sans-serif; }
-.board .desk-note a { color: var(--ink); }
-@media (max-width: 640px) { .board .desk-note { display: none; } .ribbon { left: 4px; } }
+@media (max-width: 640px) { .ribbon { left: 4px; } }

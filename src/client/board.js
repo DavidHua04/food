@@ -198,8 +198,7 @@ function focusCase() {
 function showPanel(c) {
   $('#panel').hidden = !c;
   if (!c) return;
-  $('#panel').innerHTML = `<button type="button" class="close" aria-label="${t.close}">×</button>${paper(c, `<p><a href="${base}files/#${c.id}">${t.inFiles}</a></p>`)}`;
-  $('#panel').scrollTop = 0;
+  $('#panel').innerHTML = `<span class="ftab" aria-hidden="true">${c.lead ? t.onlyLeads : t.panel}</span><button type="button" class="close" aria-label="${t.close}" title="${t.close}">×</button><div class="leaf">${paper(c, `<p><a href="${base}files/#${c.id}">${t.inFiles}</a></p>`)}</div>`;
   $('.close').onclick = () => go(c.city);
 }
 
