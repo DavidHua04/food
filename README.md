@@ -21,7 +21,7 @@ at: [-123.1008, 49.2634]   # [经度, 纬度]
 dishes:
   - { zh: 菜名, en: Dish, price: "$15" }
 # 以下可以不填
-date: "2026-02"
+date: "2026-02"            # 最近一次去的年月，页面上显示为“最后出没”；又去了就改成新的
 visits: 6                  # 吃过几次，到店和外带合计；记不清写 { at_least: 12 }；没写就不显示
 coords: gcj02              # at 来自高德、腾讯；百度写 bd09；不写就是 WGS-84
 place: ChIJ...             # Google 地图，用 node scripts/map-link.mjs 取得
