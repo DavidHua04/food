@@ -71,5 +71,12 @@
 | 胶质 | gelatinous |
 | 枸杞 | goji berries |
 | 厕所 | washroom |
+| 海鲜意面 | seafood pasta |
+| 蛤蜊 | clams |
+| 芝士粉 | grated cheese |
+| 生牛肉（Beef Carpaccio） | raw beef |
+| 约会氛围 | date-night feel |
+| 半地下 | half underground |
+| 相当好吃 | very good |
 
 拼写用加拿大英语（flavour, colour, centre）。

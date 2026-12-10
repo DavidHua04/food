@@ -15,4 +15,6 @@ export const drawings = {
   'xin-pai-zibo': `<path d="M30 30q-6-7 0-12t0-11M90 30q-6-7 0-12t0-11"/><path fill="${R}" d="M18 66q4-22 22-20 18-12 38 0 20-2 24 20Z"/><path fill="${M}" d="M42 46V30l8-7h28v16l-8 7ZM42 30h28v16M70 30l8-7"/><path fill="${P}" d="M14 66h92q-2 24-18 30H32Q16 90 14 66Z"/><path d="M6 66h108M36 96v8M84 96v8"/>`,
   // 鲍粤轩：打错的单子，粥那一行被标出来
   'yue-restaurant': `<path fill="${P}" d="M30 8h60v90l-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6Z"/><path fill="${M}" d="M40 16h40v12H40Z"/><path stroke="none" fill="${R}" d="M34 64h52v12H34Z"/><path d="M38 42h44M38 53h30M38 70h44M38 86h24"/>`,
+  // Robba da Matti：树旁边往下走的台阶，半地下的门
+  'robba-da-matti': `<path d="M24 50V36"/><circle fill="${P}" cx="24" cy="24" r="15"/><path fill="${P}" d="M50 50v12h12v12h12v12h12v12H50Z"/><path d="M6 50h44M86 50h28M6 98h108"/><path fill="${M}" d="M90 62h18v36H90Z"/><circle stroke="none" fill="${R}" cx="103" cy="81" r="2.5"/>`,
 };
