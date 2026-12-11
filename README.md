@@ -19,7 +19,7 @@ city: vancouver            # 见 src/cities.ts
 area: { zh: 地点, en: Place }
 at: [-123.1008, 49.2634]   # [经度, 纬度]
 dishes:
-  - { zh: 菜名, en: Dish, price: "$15" }
+  - { zh: 菜名, en: Dish, price: "$15" }   # 中英不同时 price: { zh: 公司请客, en: Company-paid }
 # 以下可以不填
 date: "2026-02"            # 最近一次去的年月，页面上显示为“最后出没”；又去了就改成新的
 visits: 6                  # 吃过几次，到店和外带合计；记不清写 { at_least: 12 }；没写就不显示
@@ -33,7 +33,7 @@ photos:
       note: { zh: 说明, en: Caption }
 ```
 
-照片先用 `npm run photo -- <id> <原图>` 处理（缩小、去掉 EXIF 和 GPS）。印象图见 `DRAWING.md`。新城市先加到 `src/cities.ts`。搬家时改 `src/homes.ts`：给上一处写上 `to`，再加一行；新城市的行李贴纸画在 `src/client/labels.js`。以后可能做的功能记在 `IDEAS.md`。`sample: true` 是虚构样例的标记。
+照片先用 `npm run photo -- <id> <原图>[@x,y[,z]]` 处理：裁成正方形，四周模糊，加淡牛皮黄和暗角，去掉 EXIF 和 GPS。`@x,y` 是主体中心在原图的位置（百分比），`z` 是保留短边的百分比，默认 85。印象图见 `DRAWING.md`。新城市先加到 `src/cities.ts`。搬家时改 `src/homes.ts`：给上一处写上 `to`，再加一行；新城市的行李贴纸画在 `src/client/labels.js`。以后可能做的功能记在 `IDEAS.md`。`sample: true` 是虚构样例的标记。
 
 英文更新好以后运行 `npm run stamp -- <id>`。以后中文改了而英文没跟上，构建会报错。
 

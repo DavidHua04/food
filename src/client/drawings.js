@@ -17,4 +17,6 @@ export const drawings = {
   'yue-restaurant': `<path fill="${P}" d="M30 8h60v90l-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6Z"/><path fill="${M}" d="M40 16h40v12H40Z"/><path stroke="none" fill="${R}" d="M34 64h52v12H34Z"/><path d="M38 42h44M38 53h30M38 70h44M38 86h24"/>`,
   // Robba da Matti：树旁边往下走的台阶，半地下的门
   'robba-da-matti': `<path d="M24 50V36"/><circle fill="${P}" cx="24" cy="24" r="15"/><path fill="${P}" d="M50 50v12h12v12h12v12h12v12H50Z"/><path d="M6 50h44M86 50h28M6 98h108"/><path fill="${M}" d="M90 62h18v36H90Z"/><circle stroke="none" fill="${R}" cx="103" cy="81" r="2.5"/>`,
+  // JW Marriott Parq：插着腌树莓的气泡水
+  'jw-marriott-parq': `<path fill="${P}" d="M36 22h48q2 42-24 48-26-6-24-48Z"/><path d="M60 70v28M42 104q18-8 36 0M38 40h44"/><circle cx="52" cy="56" r="2.5"/><circle cx="66" cy="50" r="2.5"/><circle cx="58" cy="46" r="2"/><path d="M72 18 58 44"/><circle fill="${R}" cx="76" cy="12" r="8"/>`,
 };

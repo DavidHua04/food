@@ -78,5 +78,18 @@
 | 约会氛围 | date-night feel |
 | 半地下 | half underground |
 | 相当好吃 | very good |
+| 意大利烩饭 | risotto（第一次出现时解释：Italian rice cooked until creamy） |
+| 冷盘 | cold platters |
+| 鳗鱼寿司 | eel sushi |
+| 树莓气泡水 | raspberry sparkling water |
+| 三到五分熟 | medium-rare to medium |
+| 非常棒 | excellent |
+| 禽肉 | poultry |
+| 球橄榄 | round olives |
+| 肉饼 | meat patty |
+| 甜菜根 | beets |
+| 摆盘 | plating |
+| 很不错 | very good |
+| 公司请客（价格栏） | Company-paid |
 
 拼写用加拿大英语（flavour, colour, centre）。

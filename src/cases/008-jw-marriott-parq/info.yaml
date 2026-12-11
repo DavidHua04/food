@@ -1,0 +1,39 @@
+name:
+  zh: JW Marriott Parq Vancouver
+  en: JW Marriott Parq Vancouver
+city: vancouver
+area:
+  zh: Downtown 39 Smithe St
+  en: 39 Smithe St, Downtown
+at:
+  - -123.1136457
+  - 49.2755681
+place: ChIJnyJ3lCtxhlQRYUPXpxMBRzw
+date: "2026-12"
+visits: 1
+dishes:
+  - zh: 冷盘（寿司、火腿、面包）
+    en: Cold platters (sushi, ham, bread)
+    price: { zh: 公司请客, en: Company-paid }
+  - zh: 树莓气泡水
+    en: Raspberry sparkling water
+    price: { zh: 公司请客, en: Company-paid }
+  - zh: 意大利烩饭
+    en: Risotto
+    price: { zh: 公司请客, en: Company-paid }
+  - zh: 牛排配烤小番茄和烤土豆
+    en: Steak with roasted cherry tomatoes and potatoes
+    price: { zh: 公司请客, en: Company-paid }
+  - zh: 禽肉配球橄榄、肉饼和土豆泥
+    en: Poultry with olives, a meat patty and mashed potatoes
+    price: { zh: 公司请客, en: Company-paid }
+  - zh: 果盘
+    en: Fruit plate
+    price: { zh: 公司请客, en: Company-paid }
+photos:
+  files:
+    - src: ../../photos/jw-marriott-parq/1.webp
+    - src: ../../photos/jw-marriott-parq/2.webp
+    - src: ../../photos/jw-marriott-parq/3.webp
+    - src: ../../photos/jw-marriott-parq/4.webp
+en_source: "60d9527bdf12"

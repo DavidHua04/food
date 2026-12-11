@@ -20,7 +20,8 @@ const cases = defineCollection({
     // 吃过几次，到店和外带合计。记不清写 { at_least: 12 }。没写就不显示
     visits: z.union([z.number().int().min(1), z.object({ at_least: z.number().int().min(1) }).strict()])
       .transform(v => typeof v === 'number' ? { n: v, more: false } : { n: v.at_least, more: true }).optional(),
-    dishes: z.array(both.extend({ price: z.union([z.string().min(1), z.number()]).transform(String) }).strict()).min(1),
+    // 价格一般写 "$15"；中英要分开写时用 { zh, en }，如公司请客
+    dishes: z.array(both.extend({ price: z.union([z.string().min(1), z.number().transform(String), both]) }).strict()).min(1),
     photos: z.object({
       label: both.optional(),
       files: z.array(z.object({ src: image(), note: both.optional() }).strict()).min(1),
