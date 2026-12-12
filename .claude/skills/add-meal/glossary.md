@@ -91,5 +91,33 @@
 | 摆盘 | plating |
 | 很不错 | very good |
 | 公司请客（价格栏） | Company-paid |
+| 物美价廉 | good food at low prices |
+| 盖浇饭 / 盖饭 | rice plates |
+| 浇头（盖在饭上的菜） | toppings |
+| 下饭 | goes well with rice |
+| 卤肉饭 | lu rou fan（第一次出现时解释：rice topped with soy-braised minced pork） |
+| 控肉饭 | kong rou fan（这家是缩水版卤肉饭） |
+| 红糟 | red fermented（红糟肉：red fermented pork） |
+| 盐酥鸡 | salt and pepper chicken |
+| 台式凉面 | Taiwanese cold noodles |
+| 芝麻酱 | sesame paste |
+| 勾芡 | thickened with starch |
+| 淡口 | prefer light flavours |
+| 葱爆羊肉 | lamb with green onion |
+| 樟茶鸭 | smoked duck（第一次出现时解释：smoked over tea leaves） |
+| 三杯鸡 | three-cup chicken（第一次出现时解释：braised in soy sauce, sesame oil and rice wine） |
+| 味精 | MSG |
+| 麻油腰花 | pig kidney with sesame oil |
+| 韭菜盒（子） | chive pockets（第一次出现时解释：pan-fried pastries stuffed with chives） |
+| 小笼包 / 小笼汤包 | xiaolongbao（第一次出现时解释：soup dumplings） |
+| 麻辣猪耳 | spicy pork ear |
+| 凉菜 | cold dish |
+| 客家小炒 | Hakka stir-fry（这家：dried squid, green onion and pork belly） |
+| 佛跳墙 | Buddha Jumps Over the Wall（第一次出现时解释：a rich soup of many luxury ingredients） |
+| 冷冻点心 | frozen dim sum |
+| 饺子 / 水饺 | dumplings |
+| 手包的 | handmade |
+| 皮（饺子） | wrappers |
+| 韧 | chewy |
 
 拼写用加拿大英语（flavour, colour, centre）。

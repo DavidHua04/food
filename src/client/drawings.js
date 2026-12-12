@@ -19,4 +19,6 @@ export const drawings = {
   'robba-da-matti': `<path d="M24 50V36"/><circle fill="${P}" cx="24" cy="24" r="15"/><path fill="${P}" d="M50 50v12h12v12h12v12h12v12H50Z"/><path d="M6 50h44M86 50h28M6 98h108"/><path fill="${M}" d="M90 62h18v36H90Z"/><circle stroke="none" fill="${R}" cx="103" cy="81" r="2.5"/>`,
   // JW Marriott Parq：插着腌树莓的气泡水
   'jw-marriott-parq': `<path fill="${P}" d="M36 22h48q2 42-24 48-26-6-24-48Z"/><path d="M60 70v28M42 104q18-8 36 0M38 40h44"/><circle cx="52" cy="56" r="2.5"/><circle cx="66" cy="50" r="2.5"/><circle cx="58" cy="46" r="2"/><path d="M72 18 58 44"/><circle fill="${R}" cx="76" cy="12" r="8"/>`,
+  // 松林居：盖浇饭，一半是饭一半是浇头，旁边一双筷子
+  'kalvins-restaurant': `<path d="M104 10 66 42M112 18 74 48"/><path fill="${P}" d="M20 60q40-34 80 0Z"/><path fill="${M}" d="M60 60q4-24 30-16 8 6 10 16Z"/><path fill="${P}" d="M12 60h96q-2 30-32 38H44Q14 90 12 60Z"/><path stroke="none" fill="${R}" d="M20 72h80l-3 7H23Z"/><path d="M6 60h108M46 98v6h28v-6"/>`,
 };

@@ -1,0 +1,36 @@
+name:
+  zh: 松林居
+  en: Kalvin's Restaurant
+city: vancouver
+area:
+  zh: East Vancouver 5225 Victoria Dr
+  en: 5225 Victoria Dr, East Vancouver
+at:
+  - -123.0656879
+  - 49.2372604
+place: ChIJ2y8xHh50hlQRWhRBYqcleik
+date: "2026-11"
+visits: 10
+dishes:
+  - { zh: 控肉饭, en: Ground Pork Sauce w/ Rice & Pork Belly, price: "$7.50" }
+  - { zh: 卤肉饭, en: Ground Pork Sauce w/ Rice, price: "$13.50" }
+  - { zh: 排骨饭, en: Deep Fried Pork Chop w/ Rice, price: "$14.50" }
+  - { zh: 红糟肉饭, en: Deep Fried Pork in Red Fermented Sauce w/ Rice, price: "$14.50" }
+  - { zh: 盐酥鸡饭, en: Crispy Salt & Pepper Chicken w/ Steam Rice, price: "$14.50" }
+  - { zh: 台式凉面, en: Taiwanese Style Cold Noodle, price: "$13.50" }
+  - { zh: 青椒牛肉饭（午餐特供）, en: Beef Green Pepper with Rice (Lunch Only), price: "$15.39" }
+  - { zh: 沙茶牛肉饭（午餐特供）, en: Satay Beef with Rice (Lunch Only), price: "$15.39" }
+  - { zh: 红烧牛腩饭（午餐特供）, en: Braised Beef Brisket with Rice (Lunch Only), price: "$16.23" }
+  - { zh: 葱爆羊肉, en: Lamb with Green Onion, price: "$25.99" }
+  - { zh: 樟茶鸭（小份）, en: Smoked Duck (S), price: "$43" }
+  - { zh: 樟茶鸭（大份）, en: Smoked Duck (L), price: "$84" }
+  - { zh: 三杯鸡（小份）, en: Chicken w/ Three Spice (S), price: "$26" }
+  - { zh: 三杯鸡（大份）, en: Chicken w/ Three Spice (L), price: "$45" }
+  - { zh: 麻油腰花, en: Pig Kidney w/ Sesame Oil, price: "$22.99" }
+  - { zh: 韭菜盒, en: Pan Stir Chive in Dumpling, price: "$6" }
+  - { zh: 小笼包（10个）, en: Shanghai Style Dumplings (10 pcs), price: "$13.50" }
+  - { zh: 麻辣猪耳, en: Spicy Pork Ear, price: "$12" }
+  - { zh: 客家小炒, en: Dry Squid w/ Green Onion & Shredded Pork Belly, price: "$23.99" }
+  - { zh: 白菜水饺（冷冻，50个）, en: Frozen Cabbage and Pork Dumplings (50 pcs), price: "$19" }
+  - { zh: 韭菜水饺（冷冻，50个）, en: Frozen Chive and Pork Dumplings (50 pcs), price: "$20" }
+en_source: "03403b8a4f20"
